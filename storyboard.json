@@ -98,7 +98,9 @@
     },
     {
       "id": "s02",
+      "motion_backend": "kenburns",
       "duration": 7,
+      "motion_note": "Wan clip added an extra white arm entering from the left in the last second (FAILURES.md F25).",
       "reason": "Opens on the craft itself: the hands carry the film's central image before we see a face.",
       "image_prompt": "Extreme close-up of an elderly woman's weathered hands passing white cotton thread through a traditional wooden Ethiopian pit loom",
       "motion_prompt": "the hands pull the thread through the warp, slow push-in",
@@ -110,6 +112,8 @@
     },
     {
       "id": "s03",
+      "motion_backend": "kenburns",
+      "motion_note": "Wan clip washed out and changed the grandmother's face in the last two seconds (FAILURES.md F25).",
       "duration": 8,
       "reason": "Introduces Emebet by name and ties her craft to how the family survived.",
       "image_prompt": "Medium shot of Grandmother Emebet sitting at her wooden loom in a sunlit traditional room with mud walls, a shaft of window light, dust in the air",
@@ -146,6 +150,8 @@
     },
     {
       "id": "s06",
+      "motion_backend": "kenburns",
+      "motion_note": "Wan clip turned Selam away from the camera and changed her hair; her face is needed for continuity (FAILURES.md F25).",
       "duration": 7,
       "reason": "Introduces the second generation and the modern contrast at the film's midpoint.",
       "image_prompt": "Medium shot of Selam at a wooden desk in a small modern apartment in Addis Ababa, looking at code on a laptop screen, a cup of Ethiopian coffee beside her, soft daylight",
@@ -184,6 +190,8 @@
     },
     {
       "id": "s09",
+      "motion_backend": "kenburns",
+      "motion_note": "Wan clip added a light flare and a stranger's hands holding cups (FAILURES.md F25).",
       "duration": 8,
       "reason": "Resolution: both generations at rest together in a coffee ceremony, where the closing line lands.",
       "image_prompt": "Wide shot of elderly Grandmother Emebet and young Selam sitting together on a low traditional sofa during a coffee ceremony, a jebena coffee pot and small cups, smiling at each other, warm evening light",
