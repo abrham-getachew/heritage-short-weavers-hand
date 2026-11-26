@@ -1,0 +1,112 @@
+# Experiments
+
+Each entry is **hypothesis → change → result → decision**, with the evidence (a `run_id` in `runs.jsonl`, a
+command you can re-run, or a file). Entries marked **TODO (you)** are set up so the measurement is easy. They
+still need your run and, where people are involved, your audience.
+
+---
+
+### E1. Can FLUX.1 schnell be seeded for reproducible keyframes?
+- **Hypothesis:** sending a fixed `seed` with each FLUX.1 schnell request makes keyframes reproducible.
+- **Change:** added `seed` to the JSON body (run `20261125T133357Z-aa1496`).
+- **Result:** all 6 requests failed with HTTP 400, *"Additional or unevaluated properties '/seed' … not allowed"*.
+  The next run without the seed succeeded (`20261125T133700Z-7d29b9`).
+- **Decision:** schnell cannot be seeded over the REST API. Keyframes moved to FLUX.2 [klein] 4B, which accepts
+  `seed`, `width`, `height` and reference images. schnell stays as a text-only fallback that logs `seed: null`.
+
+### E2. How strong should the ducking be?
+- **Hypothesis:** about -10 dB of score reduction under the voice (the target in DESIGN.md) keeps every word
+  clear without the music "pumping".
+- **Change:** swept `sidechaincompress` threshold and ratio on the same loudness-matched voice (-16 LUFS) and
+  score (-23 LUFS). Re-run with `python -m pipeline.experiments duck-sweep`.
+- **Result** (score level change while the voice speaks; development run on stand-in assets, gTTS voice and
+  placeholder score):
+
+  | threshold | ratio | change under voice |
+  |---:|---:|---:|
+  | 0.02 | 6 | -16.4 dB (first setting: too deep, the music disappears) |
+  | 0.02 | 3 | -13.1 dB |
+  | 0.035 | 4 | -11.2 dB |
+  | **0.04** | **4** | **-10.3 dB (chosen)** |
+  | 0.04 | 5 | -11.0 dB |
+  | 0.05 | 4 | -8.9 dB |
+  | 0.05 | 3 | -7.9 dB |
+  | 0.08 | 4 | -5.9 dB |
+  | 0.1 | 3 | -4.1 dB |
+- **Decision:** threshold 0.04, ratio 4. Every assembly logs `duck_depth_db`; **TODO (you):** re-run the sweep
+  with the final Gemini voice and ACE-Step score and confirm by ear on a phone speaker.
+
+### E3. Does a -1 dBTP target on the WAV survive AAC encoding?
+- **Hypothesis:** normalising the final WAV to -1.0 dBTP keeps the MP4 at or below -1.0 dBTP.
+- **Change / result:** with the target at -1.0, the AAC files measured **-0.5 dBTP** (`film_*_preview.mp4`,
+  `python -m pipeline.experiments loudness`). With 0.7 dB of extra headroom on the WAV, they measured
+  **-1.7 dBTP** at **-14.1 LUFS** integrated.
+- **Follow-up (your first real run, FAILURES.md F13):** with the Gemini voice the MP4 measured **+7.2 dBTP**,
+  so headroom on the WAV was not enough. Encoding the same final WAV (-1.6 dBTP) at different AAC bitrates:
+
+  | AAC encoding | true peak of the MP4 audio |
+  |---|---:|
+  | 192 kb/s (old) | +1.4 dBTP |
+  | 192 kb/s + 16 kHz low-pass | -1.0 dBTP |
+  | **256 kb/s (new)** | **-1.4 dBTP** |
+  | 320 kb/s | -1.6 dBTP |
+- **Decision:** 256 kb/s plus a measured guard on the *encoded* file (lowers gain until it complies). Each film
+  logs `aac_correction_db`; a value near 0 means the guard was not needed.
+
+### E4. Is the first call to a model representative of its latency?
+- **Hypothesis:** keyframe latency is stable per image.
+- **Result:** in run `20261125T133700Z-7d29b9`, the first FLUX.1 schnell image took **15.3 s** and the next five
+  took **2.9–4.1 s**.
+- **Decision:** treat the first call as a cold start. Report the median as well as the mean in COSTS.md
+  (`pipeline/report.py` does both), and run the smoke test first.
+
+### E5. Why did the old Ken Burns clips look slightly off-speed?
+- **Hypothesis:** the clips matched the film's 24 fps.
+- **Result:** the old `outputs/clips/s1.mp4` was **25 fps**, because FFmpeg's `zoompan` filter defaults to 25 fps,
+  while the film was rendered at 24 fps. The old command also looped the input image, which restarts the zoom
+  for every input frame.
+- **Decision:** a single-frame input, `zoompan … :fps=24`, and a 2× upscale before zooming to remove sub-pixel
+  jitter. Assembly renders every segment at exactly 24 fps with frame-exact lengths.
+
+### E6. How many characters per subtitle line fit a vertical frame?
+- **Hypothesis:** 30 characters per line fits 1080×1920 at a readable size.
+- **Result:** with a wide bold font (DejaVu Sans Bold), the 30-character line overflowed the frame width in
+  9:16.
+- **Decision:** 26 characters per line in 9:16 (42 in 16:9), and the renderer shrinks the font until the widest
+  line fits 92% of the frame, because font widths differ between Windows, macOS and Linux.
+
+### E7. Gemini 3.8 Flash TTS vs gTTS for Amharic narration. **TODO (you)**
+- **Hypothesis:** Gemini TTS with the style annotation sounds warmer and less like a news reader than gTTS
+  (DESIGN.md feedback 2).
+- **How:** `python run.py --only narration --force` with `narration.provider` = `gemini`, then = `gtts`; keep
+  both WAV sets. Compare `audio_s` per line in `runs.jsonl` and play both versions of s03 to three listeners
+  without telling them which is which.
+- **Result:** …  **Decision:** …
+
+### E8. Do reference portraits keep the grandmother consistent? **TODO (you)**
+- **Hypothesis:** FLUX.2 klein with the c1 portrait as `input_image_0` keeps Emebet recognisable across s02, s03,
+  s08 and s09; text-only prompts do not (the old s2 and s6 show different women).
+- **How:** after the normal run, copy `outputs/keyframes/s09.jpg` aside. Set `keyframes.model` to
+  `flux-1-schnell` (text only), run `python -m pipeline.keyframes --shots s09`, keep that image too, then set
+  the model back and re-run to restore the klein version. Show both next to s03 to three people: "Is this the
+  woman from shot 3?"
+- **Result:** …  **Decision:** …
+
+### E9. Wan 2.2 at 480p on a Kaggle T4: what does a clip cost? **TODO (you)**
+- **Hypothesis:** a 121-frame 480p clip with 30 steps fits the T4 and takes minutes, not hours.
+- **How:** run `notebooks/wan22_ti2v_kaggle.ipynb`; the import adds `latency_s`, `peak_vram_gb`, `dtype` and
+  placement per clip to `runs.jsonl`.
+- **Result:** … GPU-minutes per clip, … black-frame failures in fp16?  **Decision:** steps/resolution for finals.
+
+### E10. Which ACE-Step candidate fits the film? **TODO (you)**
+- **Hypothesis:** the tizita-mode caption at 72 BPM gives a reflective washint-led score that sits under the
+  voice.
+- **How:** three seeds (11, 22, 33) from the notebook. Listen to each under the narration with
+  `python run.py --radio-cut` after setting `music.chosen`.
+- **Result:** …  **Decision:** `music.chosen` = … because … (also in `music.chosen_reason`).
+
+### E11. Do beat-snapped cuts feel better than the planned durations? **TODO (you)**
+- **Hypothesis:** cutting on the beat of the score (`output.snap_cuts_to_beat: true`) makes the edit feel
+  intentional. With 72 BPM each cut moves by at most 0.42 s.
+- **How:** render once with `true` and once with `false` (`--preview`), then compare in the second audience test.
+- **Result:** …  **Decision:** …
