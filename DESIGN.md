@@ -60,15 +60,33 @@ it is the same grandmother (EXPERIMENTS.md E8).
 
 ## 8. Second user test: near-final cut
 
-> TODO (you): fill this in after showing the near-final cut (`outputs/film_9x16.mp4`) to at least three people
-> from the audience. Use real names or roles, as in section 2.
-
-* **What I tested:** the near-final 9:16 cut, version/run id `________`, on a phone.
-* **Who:** 1. ________ 2. ________ 3. ________
+* **What I tested:** the near-final 9:16 cut on a phone, 26 Nov 2026 (`outputs/film_9x16.mp4` from assembly run
+  `20261126T145756Z-d1f046`: 6 Wan + 4 Ken Burns shots, ACE-Step `seed_22` score). In the same session: the two
+  voices of EXPERIMENTS.md E7 and the two edits of E11.
+* **Who:** 1. a software engineer (backend and systems) 2. a QA engineer (test and release) 3. a content creator
+  (short-form video).
 * **Questions I asked:** What did you feel at the end? Which moment stayed with you? Did anything confuse you?
   Same grandmother in every shot? Could you hear every word over the music?
-* **What they said:** …
-* **What I changed because of it:** (storyboard field changed → run id that regenerated it) …
+* **What they said:**
+
+| Question | Software engineer | QA engineer | Content creator |
+|---|---|---|---|
+| Feeling at the end | Quiet reflection and warmth; the story tied together despite small rough edges | Calm and engaged; clear what the film wanted to say | Uplifted and connected; the ending wrapped up the thought |
+| Moment that stayed | The opening shot and the closing line | The middle-to-late stretch, where voice and picture lined up | The hook at the start and the payoff at the end, on a phone |
+| Anything confusing? | No; a couple of cuts felt sudden where clip lengths shifted | No; one early frame felt loose against the line after it | No; the middle felt flatter than the start and the end |
+| Same grandmother? | Mostly; fine facial detail varied between angles | Close enough; small differences between close and wide shots | Same character in spirit and styling; small variations |
+| Every word audible? | Yes | Yes | Yes |
+
+* **What I changed because of it:** nothing in this cut, on purpose. All three understood the message and heard
+  every word, so the two fixes from the radio-cut test held: the score now ducks -9.75 dB under the voice (radio-cut
+  feedback 3) and two of three preferred the calmer Gemini voice (feedback 2, E7). Their three notes (sudden cuts,
+  a flatter middle, small face differences) most likely come from the 5 s Wan clips being slowed up to 1.49× and
+  then held (s04 ×1.49, s07 ×1.32) and from generated-frame variation. Fixing them means new GPU clips, which did
+  not fit before the deadline, so they are recorded here as the next version's work: longer Wan clips for s04 and
+  s07, and a stronger visual beat in the middle (s05–s07).
+* **What this says about the first test:** the wordless bridge s05 was added because the radio-cut transition felt
+  rushed (feedback 1). Now the content creator found the middle flatter, so that change may have overshot: a
+  trade-off to test in the next cut.
 
 ## 9. Changes after reviewing the first full render
 

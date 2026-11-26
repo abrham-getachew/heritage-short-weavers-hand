@@ -2,6 +2,7 @@
 
     python -m pipeline.experiments duck-sweep      # ducking depth for several compressor settings
     python -m pipeline.experiments loudness        # measured loudness/true peak of the current films
+    python -m pipeline.experiments snap-ab         # E11: 9:16 previews with cuts on the beat (A) and not (B)
 
 duck-sweep reuses the loudness-matched voice and score from the last assembly
 (outputs/_work/assemble/audio/), so run `python run.py` first.
@@ -10,7 +11,9 @@ duck-sweep reuses the loudness-matched voice and score from the last assembly
 from __future__ import annotations
 
 import argparse
+import copy
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -41,9 +44,35 @@ def duck_sweep(sb: dict) -> list[dict]:
     return rows
 
 
+def snap_ab(sb: dict, out_dir: Path) -> list[dict]:
+    """E11: the same 9:16 preview twice, cuts snapped to the beat (A) and at the planned times (B).
+    storyboard.json is not edited, and the committed assembly report is restored afterwards."""
+    report_path = utils.OUTPUTS_DIR / "assembly_report.json"
+    saved = report_path.read_bytes() if report_path.exists() else None
+    rows = []
+    try:
+        for label, snap in (("A", True), ("B", False)):
+            variant = copy.deepcopy(sb)
+            variant["output"]["snap_cuts_to_beat"] = snap
+            rep = assemble.run(variant, aspects=["9x16"], preview=True)
+            if not rep.ok:
+                raise SystemExit(f"assembly failed: {rep.failed}")
+            dst = out_dir / f"e11_{label}_9x16_preview.mp4"
+            shutil.move(str(utils.OUTPUTS_DIR / "film_9x16_preview.mp4"), dst)
+            timeline = json.loads(report_path.read_text(encoding="utf-8"))["timeline"]
+            rows.append({"version": label, "snap_cuts_to_beat": snap, "file": utils.rel(dst),
+                         "duration_s": round(media.duration(dst), 2),
+                         "cuts_s": [round(t["end"], 2) for t in timeline]})
+    finally:
+        if saved is not None:
+            report_path.write_bytes(saved)
+        (utils.OUTPUTS_DIR / "end_card_9x16_preview.png").unlink(missing_ok=True)
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m pipeline.experiments")
-    p.add_argument("name", choices=["duck-sweep", "loudness"])
+    p.add_argument("name", choices=["duck-sweep", "loudness", "snap-ab"])
     args = p.parse_args(argv)
     sb = utils.load_storyboard()
     out_dir = utils.OUTPUTS_DIR / "experiments"
@@ -53,6 +82,11 @@ def main(argv: list[str] | None = None) -> int:
         print("| threshold | ratio | music change under voice (dB) |\n|---:|---:|---:|")
         for r in rows:
             print(f"| {r['threshold']} | {r['ratio']} | {r['duck_depth_db']}{'  (current)' if r['current'] else ''} |")
+    elif args.name == "snap-ab":
+        rows = snap_ab(sb, out_dir)
+        for r in rows:
+            print(f"{r['version']} (snap {r['snap_cuts_to_beat']}): {r['file']}, {r['duration_s']}s, "
+                  f"cuts at {r['cuts_s']}")
     else:
         rows = []
         for f in sorted(utils.OUTPUTS_DIR.glob("film_*.mp4")):

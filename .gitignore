@@ -17,3 +17,5 @@ outputs/*_preview.mp4
 
 outputs_old/
 CLAUDE.local.md
+outputs/*_preview.png
+outputs/experiments/*.mp4

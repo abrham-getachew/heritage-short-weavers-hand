@@ -78,13 +78,17 @@ still need your run and, where people are involved, your audience.
 - **Decision:** 26 characters per line in 9:16 (42 in 16:9), and the renderer shrinks the font until the widest
   line fits 92% of the frame, because font widths differ between Windows, macOS and Linux.
 
-### E7. Gemini 3.8 Flash TTS vs gTTS for Amharic narration. **TODO (you)**
+### E7. Gemini 3.8 Flash TTS vs gTTS for Amharic narration
 - **Hypothesis:** Gemini TTS with the style annotation sounds warmer and less like a news reader than gTTS
   (DESIGN.md feedback 2).
-- **How:** `python run.py --only narration --force` with `narration.provider` = `gemini`, then = `gtts`; keep
-  both WAV sets. Compare `audio_s` per line in `runs.jsonl` and play both versions of s03 to three listeners
-  without telling them which is which.
-- **Result:** …  **Decision:** …
+- **How:** the s03 line rendered by gTTS with the pipeline's own fallback function
+  (`outputs/experiments/e7_s03_gtts.wav`, logged in `runs.jsonl`), played against the Gemini version
+  (`outputs/narration/s03.wav`) to the three viewers of the second audience test (DESIGN.md §8) as X and Y,
+  without saying which was which.
+- **Result:** 2 of 3 found X, Gemini, warmer (software engineer, content creator); 1 chose Y, gTTS (QA engineer).
+  Gemini also reads the same text more slowly, 6.9 s against 6.3 s, as the "slow-paced" style asks.
+- **Decision:** keep Gemini; gTTS stays the fallback. Three listeners is weak evidence, but it points the same way
+  as radio-cut feedback 2.
 
 ### E8. Do reference portraits keep the grandmother consistent?
 - **Hypothesis:** FLUX.2 klein with the c1 portrait as `input_image_0` keeps Emebet recognisable across s02, s03,
@@ -121,11 +125,19 @@ still need your run and, where people are involved, your audience.
 - **Decision:** `music.chosen` = `seed_22`: *"Calmest washint melody, sits under the voice without fighting it,
   and ends softly for the end card."* (`music.chosen_reason`). Under the final voice it ducks by -9.75 dB (E2).
 
-### E11. Do beat-snapped cuts feel better than the planned durations? **TODO (you)**
+### E11. Do beat-snapped cuts feel better than the planned durations?
 - **Hypothesis:** cutting on the beat of the score (`output.snap_cuts_to_beat: true`) makes the edit feel
   intentional. With 72 BPM each cut moves by at most 0.42 s.
-- **How:** render once with `true` and once with `false` (`--preview`), then compare in the second audience test.
-- **Result:** …  **Decision:** …
+- **How:** `python -m pipeline.experiments snap-ab` renders the same 9:16 preview twice into `outputs/experiments/`:
+  **A** with cuts on the beat, **B** at the planned times. It leaves `storyboard.json` untouched and writes the cut
+  times to `outputs/experiments/snap-ab.json`. Viewers see A and B without being told which is which.
+- **Result: not measurable in this round.** The two previews shown to the three viewers were identical: version B
+  had been rendered before the storyboard edit was saved, so both cut on the beat. This was found afterwards with
+  FFmpeg scene detection (FAILURES.md F27), and the command above was written so it cannot happen again. Even so,
+  two viewers preferred A and one saw no difference: a preference between two identical edits. With three viewers,
+  a shift of at most 0.42 s per cut is below what this test can detect, and votes appear where there is no
+  difference.
+- **Decision:** keep snapping (it costs nothing). The corrected A/B was not re-run before the deadline.
 
 ### E12. Wan clip or Ken Burns, shot by shot
 - **Hypothesis:** real motion from Wan beats a Ken Burns move on every shot.

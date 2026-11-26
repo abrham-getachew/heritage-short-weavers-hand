@@ -233,3 +233,17 @@ file, or a test in `tests/test_pipeline.py`. Newest entries go at the bottom.
   tests about the pipeline.
 - **Fix:** the fixture removes per-shot motion overrides before each test, and a separate check still validates
   the real file as it is. **28 passed.**
+
+### F27. The film's length changed between identical runs (73.1 s, 73.0 s, 72.6 s)
+- **What happened:** while preparing the second audience test, a re-assembly with nothing changed measured
+  **72.6 s**, although its own timeline said 73.17 s. Earlier identical runs measured 73.13 s and 73.0 s, and two
+  previews made from the same settings measured 73.05 s and 73.17 s.
+- **Cause:** in the duck-and-mix step, the `sidechaincompress` output sometimes ended early (`mix.wav` was
+  65,536 bytes, 8,192 samples, shorter than its inputs), and the final mux used `-shortest`, so the film was cut
+  to the audio and lost up to half a second of the end card.
+- **Fix:** both mix outputs are padded and trimmed to the exact film length, the mux uses `-t <film length>`
+  instead of `-shortest`, and assembly warns if a film differs from its timeline by more than 1.5 frames. The
+  end-to-end test now checks that `mix.wav` and the film match the timeline.
+- **Found on the way:** the first E11 attempt rendered version B before the storyboard edit was saved, so A and B
+  had identical cuts (checked with FFmpeg scene detection). The comparison is now one command,
+  `python -m pipeline.experiments snap-ab`, which renders both versions without editing `storyboard.json`.

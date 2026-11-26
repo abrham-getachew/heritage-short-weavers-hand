@@ -345,9 +345,12 @@ def build_audio(sb: dict, timeline: list[dict], score: Path, total_s: float, wor
     music_m = media.loudnorm_two_pass(music_raw, music_n, mix["music_lufs"], -3.0)
 
     dk = mix["duck"]
+    # sidechaincompress can end a few thousand samples early, and the length varied between identical runs
+    # (FAILURES.md F27), so both outputs are padded and trimmed to the exact film length.
+    exact = f"apad=whole_dur={total_s:.3f},atrim=0:{total_s:.3f}"
     graph = (f"[1:a]asplit=2[sc][vo];[0:a][sc]sidechaincompress=threshold={dk['threshold']}:ratio={dk['ratio']}"
-             f":attack={dk['attack_ms']}:release={dk['release_ms']}:makeup=1:detection=rms,asplit=2[d1][d2];"
-             f"[d1][vo]amix=inputs=2:normalize=0:duration=first[mix]")
+             f":attack={dk['attack_ms']}:release={dk['release_ms']}:makeup=1:detection=rms,{exact},asplit=2[d1][d2];"
+             f"[d1][vo]amix=inputs=2:normalize=0:duration=longest,{exact}[mix]")
     media.run_ffmpeg(["-i", music_n, "-i", voice, "-filter_complex", graph,
                       "-map", "[mix]", "-c:a", "pcm_f32le", mixed, "-map", "[d2]", "-c:a", "pcm_f32le", ducked],
                      "duck and mix")
@@ -522,13 +525,19 @@ def run(sb: dict, *, aspects: list[str] | None = None, preview: bool = False, ra
                 suffix = "_preview" if preview else ""
                 out = utils.OUTPUTS_DIR / f"film_{aspect}{suffix}.mp4"
                 media.run_ffmpeg(["-i", video_only, "-i", audio["final"], "-map", "0:v:0", "-map", "1:a:0",
-                                  "-c:v", "copy", "-c:a", "copy", "-shortest",
+                                  "-c:v", "copy", "-c:a", "copy", "-t", f"{total_s:.3f}",   # not -shortest (F27)
                                   "-movflags", "+faststart", "-metadata", f"title={sb['story']['title']}",
                                   "-metadata", "comment=Made with AI. " + " / ".join(credits), out], "mux")
                 shutil.copy2(card_png, utils.OUTPUTS_DIR / f"end_card_{aspect}{suffix}.png")
             results[aspect] = _finish(out, sw.elapsed + audio_sw.elapsed, aspect, audio, sources, score_label, sb,
                                       extra={"reframe": modes, "size": f"{W}x{H}"})
             report.generated.append(out.name)
+            if abs(results[aspect]["duration_s"] - total_s) > 1.5 / FPS:
+                msg = (f"{out.name} is {results[aspect]['duration_s']:.2f}s but the timeline is {total_s:.2f}s; "
+                       f"check outputs/_work/assemble/audio")
+                log.warning(msg)
+                warnings.append(msg)
+                report.notes.append(msg)
 
     report_json = {
         "run_id": utils.RUN_ID, "title": sb["story"]["title"], "film_s": round(total_s, 3),

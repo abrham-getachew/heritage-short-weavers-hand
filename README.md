@@ -40,7 +40,9 @@ mean `python run.py --offline` rebuilds both films without any API key.
 | `python run.py --retry-fallbacks` | Retries the main model for outputs a fallback made (e.g. gTTS lines) |
 | `python -m pipeline.keyframes --dry-run` | Shows each composed prompt, seed, references and cache state |
 | `python -m pipeline.report --write` | Rebuilds the measured cost/latency table in COSTS.md from `runs.jsonl` |
-| `python -m pytest -q` | 28 tests, no network or keys needed |
+| `python -m pipeline.experiments snap-ab` | E11: the same preview with cuts on the beat (A) and at the planned times (B) |
+| `python -m pipeline.experiments duck-sweep` | E2: ducking depth for several compressor settings |
+| `python -m pytest -q` | 29 tests, no network or keys needed |
 
 ## The GPU stages (Kaggle)
 

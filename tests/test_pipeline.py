@@ -297,6 +297,9 @@ def test_end_to_end_offline_render_meets_the_brief(sb):
     film = utils.OUTPUTS_DIR / "film_16x9_preview.mp4"
     assert media.video_size(film) == (960, 540)
     assert 60 <= media.duration(film) <= 90
+    planned = json.loads((utils.OUTPUTS_DIR / "assembly_report.json").read_text(encoding="utf-8"))["film_s"]
+    assert abs(media.duration(film) - planned) < 0.07          # audio no longer ends early (FAILURES.md F27)
+    assert abs(media.duration(utils.WORK_DIR / "assemble" / "audio" / "mix.wav") - planned) < 0.01
     line = [r for r in runs() if r["stage"] == "assemble"][-1]
     assert abs(line["lufs"] - sb["mix"]["target_lufs"]) < 1.0
     assert line["true_peak_db"] <= sb["mix"]["true_peak_db"] + 0.2
@@ -391,3 +394,16 @@ def test_per_shot_kenburns_override_beats_a_fresh_wan_clip(sb, tmp_path):
     del sb3["shots"][1]["motion_note"]
     with pytest.raises(utils.StoryboardError, match="motion_note"):
         utils.validate_storyboard(sb3)
+
+
+def test_snap_ab_experiment_renders_both_versions_and_restores_the_report(sb, tmp_path):
+    from pipeline import experiments
+    make_assets(sb)
+    assert moving_shots.run(sb).ok and music.run(sb).ok
+    report_path = utils.OUTPUTS_DIR / "assembly_report.json"
+    report_path.write_text('{"keep": true}', encoding="utf-8")
+    rows = experiments.snap_ab(sb, tmp_path)
+    assert [r["version"] for r in rows] == ["A", "B"] and rows[0]["cuts_s"] != rows[1]["cuts_s"]
+    assert all((tmp_path / f"e11_{v}_9x16_preview.mp4").exists() for v in "AB")
+    assert json.loads(report_path.read_text(encoding="utf-8")) == {"keep": True}
+    assert sb["output"]["snap_cuts_to_beat"] is True                  # the storyboard itself is untouched
