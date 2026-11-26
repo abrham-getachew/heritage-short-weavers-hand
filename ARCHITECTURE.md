@@ -33,7 +33,7 @@ flowchart LR
 | reference | `characters[]`, `style`, `keyframes` | `outputs/reference/<c>_portrait.jpg`, `<c>_sheet.jpg` | prompt, size, seed, model (+ portrait hash for the sheet) | FLUX.2 klein 4B / FLUX.1 schnell | Cloudflare Workers AI |
 | keyframes | shot `image_prompt`, `characters`, `seed`; `style`; portraits | `outputs/keyframes/<id>.jpg` | composed prompt, size, seed, model, **portrait hashes** | FLUX.2 klein 4B with up to 4 reference images / FLUX.1 schnell (text only) | Cloudflare Workers AI |
 | narration | shot `narration`, `narration` block | `outputs/narration/<id>.wav` | text, voice, style, model, language | Gemini 3.8 Flash TTS / gTTS | Gemini API |
-| moving_shots | keyframe, `motion_prompt`, `moving_shots` block | `outputs/clips/wan/<id>.mp4`, `outputs/clips/kenburns/<id>.mp4` | **keyframe hash**, prompt, Wan settings, seed | Wan 2.2 TI2V-5B / FFmpeg pan-and-zoom | Kaggle T4 / local |
+| moving_shots | keyframe, `motion_prompt`, `moving_shots` block, shot `motion_backend` | `outputs/clips/wan/<id>.mp4`, `outputs/clips/kenburns/<id>.mp4` | **keyframe hash**, prompt, Wan settings, seed | Wan 2.2 TI2V-5B / FFmpeg pan-and-zoom (also chosen per shot with `motion_backend`) | Kaggle 2×T4 / local |
 | music | `music` block, film length | `outputs/music/candidates/seed_<n>.wav`, `placeholder.wav` | caption, lyrics, BPM, key, duration, seed | ACE-Step 1.5 turbo / procedural placeholder | Kaggle T4 / local |
 | assemble | everything above, `mix`, `output` | `outputs/film_*.mp4`, `subtitles_en.srt`, `assembly_report.json` | always re-rendered (local, about 1–2 min) | FFmpeg | local |
 
@@ -53,7 +53,11 @@ calls of this run, which is the evidence for the walkthrough's "only that shot r
 Kaggle stages keep the same guarantee across machines. `python run.py --pack` puts each job's exact inputs into
 `manifest.json`, the notebooks echo them back in their log lines, and `--import-kaggle` accepts a clip only if
 those inputs still equal the current ones. If a shot is edited after packing, its old Wan clip is ignored and the
-Ken Burns version is used until the notebook runs again.
+Ken Burns version is used until the notebook runs again. Shots set to `motion_backend: "kenburns"` are not packed.
+
+When a session's log is lost but its clips were downloaded, `python -m pipeline.kaggle import-wan-clip FILE --shot
+sXX --seconds N [--estimated]` imports one clip: it checks the length against `num_frames / 24`, writes the meta for
+the current inputs, and logs the run with `manual: true` and, if given, the latency marked as estimated.
 
 ## Failure handling
 
@@ -63,7 +67,10 @@ Ken Burns version is used until the notebook runs again.
 | 4xx (bad input, forbidden) | Not retried; goes straight to the stage's fallback |
 | FLUX.2 klein fails | FLUX.1 schnell with a text-only prompt; meta `fallback: true`; `--retry-fallbacks` retries klein later |
 | Gemini TTS fails (403/503/quota/no key) | gTTS for that line; same retry flag |
-| No fresh Wan clip | Ken Burns clip over the keyframe; listed in the moving-shots report |
+| No fresh Wan clip | Ken Burns clip over the keyframe; listed in the moving-shots report as a fallback |
+| A Wan clip has artifacts | Set `motion_backend: "kenburns"` and a `motion_note` on that shot (the schema requires both); reported as "Ken Burns by choice" |
+| Kaggle import path missing, or not a Kaggle output | Stops with exit code 2 and a message; nothing else runs |
+| Kaggle session lost | Run the notebook as a background commit; the generation cell skips finished clips; downloaded clips can be imported one by one with `import-wan-clip` |
 | No ACE-Step score chosen | Procedural placeholder (beat-aligned to the storyboard BPM), named as such in the end-card credits |
 | TLS error behind a proxy | Clear message pointing to `SSL_VERIFY` (CA bundle preferred) |
 | Missing upstream file | Stage reports `FAILED <id>`; `run.py` refuses to assemble and names what is missing |
@@ -83,7 +90,7 @@ before writing. Lines from Kaggle are merged on import and marked `"imported": t
 
 - **Timeline:** shot durations are rounded to whole frames at 24 fps. With `output.snap_cuts_to_beat`, each cut
   moves to the nearest beat of `music.bpm` (each cut snaps near its planned time, so no drift accumulates).
-- **Picture:** each shot uses its best clip (a fresh Wan clip, else Ken Burns), reframed around `focus` to
+- **Picture:** each shot uses its best clip (a fresh Wan clip if the shot's backend is `wan`, else Ken Burns), reframed around `focus` to
   1080×1920 and 1920×1080. It is cropped when the crop keeps at least 50% of the frame; otherwise it gets a
   blurred fill. Short clips are slowed up to 1.5× and then hold their last frame.
 - **Subtitles:** the shot's English `subtitle` is split into cues of at most 2 lines (42 characters per line
@@ -96,8 +103,18 @@ before writing. Lines from Kaggle are merged on import and marked `"imported": t
 - **End card:** "Made with AI", a disclosure that depends on the characters' `real_person` flags, and the models
   actually used (read from each output's meta, so a fallback shows up in the credits).
 
+## GPU notes (Kaggle T4)
+
+The T4 (compute capability 7.5) reports bfloat16 as supported but has no memory-efficient attention kernel for it,
+so the Wan notebook runs the transformer in float16, the UMT5 text encoder in bfloat16 and the VAE in float16,
+balanced over two T4s (`text_encoder` on GPU 0, `transformer` and `vae` on GPU 1). The load cell stops if a GPU is
+less than 90% free or if any component lands on the CPU, and every clip is checked for NaN or black frames before
+it is saved (FAILURES.md F16, F17, F23). On an Ampere or newer GPU the notebook uses bfloat16 throughout.
+
 ## Known limits
 
 - FLUX.1 schnell cannot be seeded through the REST API, so fallback keyframes are not bit-reproducible.
 - GPU kernels on Kaggle are not guaranteed deterministic, even with fixed seeds.
 - gTTS is an unofficial endpoint; its voice can change without notice.
+- Wan 2.2 TI2V-5B at 480p drifts in the last 1–2 s of some clips, most on long holds on a face and on scenes with
+  two people (4 of 10 shots here; FAILURES.md F25). Every clip needs a human check before the cut.

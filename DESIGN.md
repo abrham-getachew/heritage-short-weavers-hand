@@ -69,3 +69,15 @@ it is the same grandmother (EXPERIMENTS.md E8).
   Same grandmother in every shot? Could you hear every word over the music?
 * **What they said:** …
 * **What I changed because of it:** (storyboard field changed → run id that regenerated it) …
+
+## 9. Changes after reviewing the first full render
+
+These came from watching the generated film frame by frame, before the second audience test.
+
+| What I saw | Change in `storyboard.json` | Evidence |
+|---|---|---|
+| s08 ("two generations touch") showed a stranger instead of Selam | `image_prompt` rewritten as hands only (young hand with cream sweater cuff and tibeb bracelet on an old weathered hand), `characters: []` | FAILURES.md F20; only s08 regenerated (run `20261126T075355Z-b0df8f`) |
+| s07 pays off the tibeb motif on Selam's wrist, so the 9:16 crop must keep her hands and bracelet | `focus` = `[0.5, 0.78]` (lower part of the frame) | `outputs/film_9x16.mp4` at s07 |
+| Three ACE-Step scores (seeds 11, 22, 33) | `music.chosen` = `seed_22`, reason in `music.chosen_reason` | EXPERIMENTS.md E10 |
+| Wan clips drifted in s02, s03, s06 and s09 (extra arm, face changing, a stranger's hands) | `motion_backend: "kenburns"` with a `motion_note` on those 4 shots; 6 shots keep Wan motion | FAILURES.md F25, EXPERIMENTS.md E12 |
+| Assembly warns that the s03 line needs 7.87 s | none: the timeline lengthens s03 by 0.2 s automatically and the film stays 73 s | warning in every assembly |

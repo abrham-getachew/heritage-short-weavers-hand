@@ -33,8 +33,11 @@ still need your run and, where people are involved, your audience.
   | 0.05 | 3 | -7.9 dB |
   | 0.08 | 4 | -5.9 dB |
   | 0.1 | 3 | -4.1 dB |
-- **Decision:** threshold 0.04, ratio 4. Every assembly logs `duck_depth_db`; **TODO (you):** re-run the sweep
-  with the final Gemini voice and ACE-Step score and confirm by ear on a phone speaker.
+- **Decision:** threshold 0.04, ratio 4. Every assembly logs `duck_depth_db`.
+- **Check with the final assets** (Gemini voice, ACE-Step `seed_22` score): every assembly since run
+  `20261126T075355Z-b0df8f` measures **-9.75 dB** under the voice: 0.55 dB less than the development result
+  (-10.3 dB) and 0.25 dB from the -10 dB target, so the setting was kept. Whether every word is clear on a phone speaker is one of the
+  questions of the second audience test (DESIGN.md §8).
 
 ### E3. Does a -1 dBTP target on the WAV survive AAC encoding?
 - **Hypothesis:** normalising the final WAV to -1.0 dBTP keeps the MP4 at or below -1.0 dBTP.
@@ -83,30 +86,52 @@ still need your run and, where people are involved, your audience.
   without telling them which is which.
 - **Result:** …  **Decision:** …
 
-### E8. Do reference portraits keep the grandmother consistent? **TODO (you)**
+### E8. Do reference portraits keep the grandmother consistent?
 - **Hypothesis:** FLUX.2 klein with the c1 portrait as `input_image_0` keeps Emebet recognisable across s02, s03,
   s08 and s09; text-only prompts do not (the old s2 and s6 show different women).
 - **How:** after the normal run, copy `outputs/keyframes/s09.jpg` aside. Set `keyframes.model` to
   `flux-1-schnell` (text only), run `python -m pipeline.keyframes --shots s09`, keep that image too, then set
   the model back and re-run to restore the klein version. Show both next to s03 to three people: "Is this the
   woman from shot 3?"
-- **Result:** …  **Decision:** …
+- **Result so far (no A/B yet):** in the final film Emebet has the same face and the same white netela with a
+  red-and-gold border in s02, s03 and s09, and Selam the same face and cream sweater in s06, s07 and s09. The one
+  failure was s08, where attaching **both** portraits produced a third face (FAILURES.md F20).
+- **Decision:** keep portrait conditioning; for a shot with two characters' hands only, send no portraits and
+  describe the hands instead. **TODO (you):** the text-only A/B with three people, if time allows.
 
-### E9. Wan 2.2 at 480p on a Kaggle T4: what does a clip cost? **TODO (you)**
+### E9. Wan 2.2 at 480p on a Kaggle T4: what does a clip cost?
 - **Hypothesis:** a 121-frame 480p clip with 30 steps fits the T4 and takes minutes, not hours.
-- **How:** run `notebooks/wan22_ti2v_kaggle.ipynb`; the import adds `latency_s`, `peak_vram_gb`, `dtype` and
+- **How:** `notebooks/wan22_ti2v_kaggle.ipynb`; the import adds `latency_s`, `peak_vram_gb`, `dtype` and
   placement per clip to `runs.jsonl`.
-- **Result:** … GPU-minutes per clip, … black-frame failures in fp16?  **Decision:** steps/resolution for finals.
+- **Change on the way:** bfloat16 ran out of memory on the T4 (FAILURES.md F16) and a float32 VAE ran out of memory
+  while decoding (F23). Final setup: transformer fp16, text encoder bf16, VAE fp16, `device_map="balanced"` over
+  2×T4, 608×608.
+- **Result:** 7/7 clips in one background run, **806–809 s each** (mean 807 s: about 690 s for 30 steps at
+  about 23 s/step, about 2 min to decode and save), peak 11.7 GB VRAM, no black or NaN frames with the fp16 VAE.
+  s01–s03 about 760 s each (estimated, F18). 10 clips ≈ 132 min, ≈ $1.54 list price on 2×T4, $0 billed.
+- **Decision:** keep 480p and 30 steps. 720p has 2.3× the pixels, so likely 30+ min a clip (not measured), which
+  is too slow before the deadline.
 
-### E10. Which ACE-Step candidate fits the film? **TODO (you)**
+### E10. Which ACE-Step candidate fits the film?
 - **Hypothesis:** the tizita-mode caption at 72 BPM gives a reflective washint-led score that sits under the
   voice.
 - **How:** three seeds (11, 22, 33) from the notebook. Listen to each under the narration with
   `python run.py --radio-cut` after setting `music.chosen`.
-- **Result:** …  **Decision:** `music.chosen` = … because … (also in `music.chosen_reason`).
+- **Result:** the three 75 s candidates took 17 s, 12 s and 12 s on one T4 (model load 46 s; FAILURES.md F15).
+- **Decision:** `music.chosen` = `seed_22`. **TODO (you):** paste your `music.chosen_reason` from storyboard.json
+  here.
 
 ### E11. Do beat-snapped cuts feel better than the planned durations? **TODO (you)**
 - **Hypothesis:** cutting on the beat of the score (`output.snap_cuts_to_beat: true`) makes the edit feel
   intentional. With 72 BPM each cut moves by at most 0.42 s.
 - **How:** render once with `true` and once with `false` (`--preview`), then compare in the second audience test.
 - **Result:** …  **Decision:** …
+
+### E12. Wan clip or Ken Burns, shot by shot
+- **Hypothesis:** real motion from Wan beats a Ken Burns move on every shot.
+- **How:** checked every Wan clip in the assembled 16:9 film at the start, middle and end of each shot.
+- **Result:** 6/10 clean (s01 smoke rising, s04, s05, s07 typing, s08 the hands closing together, s10 the netela
+  moving in the wind). 4 drifted in the last 1–2 s: s02 an extra arm, s03 the face washes out, s06 Selam turns
+  away and her hair changes, s09 a light flare and a stranger's hands (FAILURES.md F25).
+- **Decision:** `motion_backend: "kenburns"` for s02, s03, s06, s09. Wan held up on objects and single small
+  actions; it failed on long holds on a face (s03, s06) and on a two-person scene (s09).

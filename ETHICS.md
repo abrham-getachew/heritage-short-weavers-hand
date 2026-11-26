@@ -7,12 +7,13 @@
 | Grandmother Emebet (c1) | **No** (`real_person: false`) | AI-generated, not based on a photo of anyone | Not voiced (the narrator speaks about her) | Not required |
 | Granddaughter Selam (c2) | **No** (`real_person: false`) | AI-generated | Narration uses Gemini's prebuilt voice "Sulafat" (or gTTS); no voice cloning | Not required |
 
-> **TODO (you), important:** if Emebet or Selam is based on a real member of your family (name, story, photo or
-> voice), set `real_person: true` and `consent_ref` in `storyboard.json`, and add a record below **before**
-> generating anything of them. Without one the film scores zero under the brief's consent gate. The end card's
-> disclosure line changes automatically with these flags.
+> Emebet and Selam are invented names. Their faces are AI-generated from text descriptions (no photos), and the
+> narration uses Gemini's stock voice "Sulafat" (no voice cloning). No real person's face, likeness or voice
+> appears, so `real_person` is `false` for both and no consent record is needed under the brief's gate. If a real
+> person is ever added, set `real_person: true` and `consent_ref` in `storyboard.json` and fill the template below
+> **before** generating anything of them; the end card's disclosure line changes automatically.
 
-### Consent record template
+### Consent record template (for a future real person; not used in this film)
 <a id="consent-c1"></a>
 - **Person:** … (relationship to me) **Shown/voiced as:** …
 - **What they agreed to:** their likeness / their story / the exact narration lines (attach the text)
@@ -45,6 +46,5 @@
 Prompts describe qualities (warm golden-hour light, film grain, earthy palette) and never name a living artist.
 
 ## Private data sent to free endpoints
-The narration text (including the name "Emebet") goes to Gemini or Google Translate, and image prompts go to
-Cloudflare. No photos, phone numbers or private family details are sent. **TODO (you):** confirm this stays true
-if you add real family details.
+The narration text (including the invented name "Emebet") goes to Gemini or Google Translate, and image prompts go
+to Cloudflare. No photos, real names, phone numbers or private family details are sent.

@@ -1,8 +1,7 @@
 # Failure journal
 
 What broke, what I tried, and what fixed it or worked around it. Evidence is a `run_id` in `runs.jsonl`, a
-file, or a test in `tests/test_pipeline.py`. Newest entries go at the bottom. **TODO (you)** marks entries to
-complete when you run the Kaggle stages.
+file, or a test in `tests/test_pipeline.py`. Newest entries go at the bottom.
 
 ---
 
@@ -82,7 +81,8 @@ complete when you run the Kaggle stages.
   `.gitignore`. The Cloudflare account id appeared inside error messages in `runs.jsonl`.
 - **Fix:** `.gitignore` excludes `.env`, `.venv/` and `.idea/`. The logger redacts secret-looking keys and the
   values of secret environment variables (now including the account id), and existing log lines were redacted.
-  **TODO (you):** if `.env` was ever committed or shared, rotate the keys.
+  **TODO (you):** `.env` was inside the zip that was shared, so rotate the Cloudflare API token and the Gemini
+  key, and write the date here. `.env` was never committed to git.
 
 ### F12. Development bugs caught by measuring
 - 9:16 subtitles overflowed the frame with a wide font → auto-fit (EXPERIMENTS.md E6).
@@ -102,9 +102,123 @@ complete when you run the Kaggle stages.
   Intermediate mixes are now 32-bit float, so nothing clips before the end. `assembly_report.json` records
   loudness and true peak at every stage (voice, music, mix, final WAV, AAC).
   Test: `test_aac_true_peak_guard_corrects_encoder_overshoot`.
-- **Result:** after the fix the films measure -14.3 LUFS and -1.6 dBTP (run `20261126T040936Z-eee735`).
+- **Result:** run `20261126T040936Z-eee735`: -14.3 LUFS, **-1.6 dBTP**. With the ACE-Step score (run
+  `20261126T075355Z-b0df8f`): -14.2 LUFS, -1.4 dBTP; re-measured independently on the uploaded MP4s:
+  -14.19 LUFS, -1.40 dBTP.
 
-### F14. Kaggle runs. **TODO (you)**
-Record what actually happens: phone verification, GPU quota left, out-of-memory errors, fp16 black frames on the
-T4 (the notebook detects them), download or extraction problems, ACE-Step install or API changes (the job script
-filters arguments by signature), and what you did about each.
+### F14. Leftover files from the previous version broke the test run
+- **What happened:** the first `pytest` run after upgrading showed **12 failed, 34 passed**. All 12 failures came
+  from `tests/test_utils_and_keyframes.py` and `schema/storyboard.example.json`, left over from the step 1–2
+  version. They tested functions and a storyboard format that no longer exist.
+- **Fix:** deleted both files, after which **24 passed** (25 after the audio-guard test was added).
+  Lesson: when a version replaces another, remove the old files instead of only adding new ones.
+
+### F15. ACE-Step on Kaggle: matplotlib crashed on import
+- **What happened:** the `uv` install of ACE-Step 1.5 worked (Python 3.12, 141 packages), but the job died at
+  import with *"Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value"*. The Kaggle
+  notebook sets `MPLBACKEND` for its own inline charts; the separate `uv` environment inherited the variable
+  but has no inline backend.
+- **Fix:** run the job with `MPLBACKEND=Agg` (also set at the top of the job script). The zip cell now creates
+  its folder, so a failed job no longer causes a second error.
+- **Result:** model download of 28 files in 31 s, load in 46 s on a Tesla T4. ACE-Step chose float16 itself on
+  the pre-Ampere GPU. Three 75 s candidates in **17 s, 12 s and 12 s** (seeds 11, 22, 33), imported in run
+  `20261126T050510Z-73ce9d`; `seed_22` chosen.
+
+### F16. Wan 2.2 out of GPU memory on the T4
+- **What happened:** every shot failed within about 20 s: *"CUDA out of memory. Tried to allocate 11.20 GiB.
+  GPU 1 has a total capacity of 14.56 GiB of which 2.74 GiB is free"*. s01–s06 failed before the run was
+  stopped. They were logged in that session's `wan_runs.jsonl`, which was lost with the session (F18), so these
+  attempts are not in `runs.jsonl`.
+- **Cause:** `torch.cuda.is_bf16_supported()` returns True on a T4, so the notebook chose bfloat16. But the T4
+  (compute capability 7.5) has no memory-efficient attention kernel for bfloat16, so PyTorch fell back to the
+  plain attention method, which builds the full attention table for about 11,000 video positions at once.
+- **Fix:** choose dtypes by compute capability: on a T4 the transformer runs in float16 (memory-efficient
+  attention exists there) and the UMT5 text encoder stays in bfloat16 (T5-family encoders can overflow in
+  float16).
+- **Result:** s01 ran at **21.4 s per step** (30 steps in about 10.5 min).
+
+### F17. Wan stalled after re-running the load cell
+- **What happened:** after re-running the model-loading cell without a clean kernel restart, the loader printed
+  *"Some parameters are on the meta device because they were offloaded to the cpu"*, and the generation cell
+  showed no progress for over 5 minutes.
+- **Cause:** the first (bfloat16) model was still on the GPUs, so the second copy did not fit and parts were
+  placed on the CPU, where the prompt encoder crawls.
+- **Fix:** restart the kernel before reloading. The loading cell now stops if a GPU is less than 90% free, and
+  if any component is placed on the CPU. Correct placement: `{'text_encoder': 0, 'transformer': 1, 'vae': 1}`.
+
+### F18. Kaggle sessions were lost twice during Wan generation
+- **What happened:** two interactive Wan sessions ended mid-run. Kaggle showed no reason (most likely an idle or
+  browser disconnect). Each session's log and `wan_runs.jsonl` were lost with it. s01–s03 had already been
+  downloaded as MP4s.
+- **Fix:** `python -m pipeline.kaggle import-wan-clip <file> --shot sXX --seconds 760 --estimated` imports a
+  downloaded clip on its own. It checks the clip length against `num_frames / 24`, writes the meta for the current
+  inputs, and logs the run with `manual: true` and the latency marked *estimated* (about 760 s, from the progress
+  bar). The other 7 shots ran as a background commit (*Save & Run All*), which does not need the browser open, and
+  the generation cell skips clips that already exist, so a re-run continues instead of starting over.
+  Test: `test_manual_wan_clip_import_checks_length_and_logs_honestly`.
+- **Lesson:** long GPU jobs go in a commit, not an interactive session; download each clip as soon as it lands.
+
+### F19. A slow decode was misread as a stall, and a finished clip was cancelled
+- **What happened:** after s01's 30 steps, no `success` line appeared for a few minutes. That was misread as a
+  stall (the VAE supposedly on the CPU), and the cell was cancelled. A check then printed `VAE was on: cuda:1`:
+  it had simply been decoding. About 15 minutes of GPU time were lost.
+- **Measured later:** decoding 121 frames at 608×608 in float32 on a T4 ran about 9 minutes (1176 s total minus
+  about 640 s of steps) and then ran out of memory (F23). In float16 the decode and export take about 2 minutes
+  (807 s per clip minus about 690 s for the 30 steps).
+- **Lesson:** before cancelling, compare timestamps and check the GPU busy indicator.
+
+### F20. Wrong person in s08
+- **What happened:** reviewing the film showed s08 ("two generations touch") with a middle-aged woman in a shawl
+  instead of Selam. With both reference portraits attached, the model drew two faces.
+- **Fix:** a hands-only prompt (young hand, cream sweater cuff, tibeb bracelet, on an old weathered hand) with
+  no character references. Run `20261126T075355Z-b0df8f` regenerated **only s08** (1 model call, 8.99 s;
+  `keyframes 1 generated, 9 cached`). The s08 Wan clip already being made from the old image was dropped from
+  the Kaggle run, because the import would have rejected it as stale.
+
+### F21. Full-range colour would have clashed with the Wan clips
+- **What happened:** the films were encoded as full-range video (`yuvj420p`, `pc`), because the keyframes are
+  JPEGs, while Wan clips are limited range. Joining segments of both ranges with `-c copy` can make some shots
+  look washed out or crushed.
+- **Fix:** every segment and the end card are converted to limited range before joining
+  (`scale=out_range=tv`). Test with a limited-range clip in s02: identical brightness before and after
+  (mean RGB 77.9 / 97.1 / 89.7 at s01–s03). In the final film, less than 0.4% of pixels in any shot fall
+  outside the limited range (encoder ringing at hard edges).
+
+### F22. Wan 2.2 results on Kaggle 2×T4
+- **Setup that worked:** transformer float16, UMT5 text encoder bfloat16, VAE float16, `device_map="balanced"` over
+  2×T4, 608×608, 121 frames (5.04 s at 24 fps), 30 steps, guidance 5.
+- **Timing:** s04–s10 in one background commit run: **806–809 s per clip** (mean 807 s, about 13.5 min), peak
+  **11.7 GB** VRAM on GPU 0, 7/7 success, no black or NaN frames. s01–s03: about 760 s each, estimated (F18).
+- **Total:** 132 min for 10 clips (94 min measured + 38 min estimated). Failed or cancelled runs (F16, F17, F19,
+  F23) add at least 20 more minutes that are not in `runs.jsonl`.
+- **Used in the film:** 6 of 10 (s01, s04, s05, s07, s08, s10); 4 replaced with Ken Burns (F25).
+- **Cost:** $0 billed (Kaggle free quota). List-price equivalent: 2.2 h × 2 GPUs × $0.35 per T4-hour ≈ **$1.54**.
+
+### F23. Wan VAE decode ran out of memory after 30 good steps
+- **What happened:** s01 finished all 30 steps and then failed at the end of decoding: *"CUDA out of memory.
+  Tried to allocate 512.00 MiB … 472.81 MiB is free"* (`s01: error in 1176s`). The VAE ran in float32 on
+  cuda:1, the same GPU as the float16 transformer.
+- **Cause:** a float32 decode of 121 frames at 608×608 needs its largest buffers at the final un-patchify step,
+  and with the transformer on the same GPU there was not enough memory left.
+- **Fix:** on a T4 the VAE is loaded in float16 (notebook cell 3). Because float16 can overflow, every clip's
+  middle frame is checked for NaN or black output before it is saved. The decode dropped from about 9 min to
+  about 2 min, and 7/7 clips passed the check (F22).
+
+### F24. The Kaggle import silently imported nothing
+- **What happened:** `python run.py --import-kaggle wan_out.zip` printed `wan []` and rebuilt the films with Ken
+  Burns. The zip was in Downloads, not in the project folder, and a missing path was treated as an empty folder.
+- **Fix:** the import now stops with *"does not exist. Give the full path"* (exit code 2), and also stops when the
+  folder has no `wan_runs.jsonl` or `music_runs.jsonl`. Nothing else runs after a failed import.
+  Test: `test_kaggle_import_refuses_missing_or_foreign_paths`.
+
+### F25. Wan clips with artifacts in 4 of 10 shots
+- **What happened:** checking every shot of the assembled film at its start, middle and end showed that Wan 2.2
+  TI2V-5B drifted in the last 1–2 s of 4 clips: **s02** an extra white arm entering from the left, **s03** the
+  grandmother's face washed out and changed, **s06** Selam turned away and her hair changed, **s09** a light
+  flare and a stranger's hands holding cups. The other 6 clips were clean.
+- **Fix:** a per-shot `motion_backend: "kenburns"` with a required `motion_note` (schema `dependentRequired`).
+  These 4 shots use the Ken Burns move on their keyframe, the other 6 keep Wan, and `--pack` no longer sends
+  Ken Burns shots to Kaggle. The rejected clips stay in `outputs/clips/wan/` as evidence.
+  Test: `test_per_shot_kenburns_override_beats_a_fresh_wan_clip`.
+- **Lesson:** image-to-video drifts most at the end of a clip, on long holds on a face, and in scenes with two
+  people. Review every clip before the cut (EXPERIMENTS.md E12).
