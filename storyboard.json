@@ -1,0 +1,209 @@
+{
+  "version": 2,
+  "story": {
+    "title": "The Weaver's Hand",
+    "title_local": "",
+    "logline": "A granddaughter working in tech rediscovers her grandmother's weaving craft and finds the same patience and precision in her own work.",
+    "language": "Amharic",
+    "language_code": "am",
+    "audience": "Ethiopian diaspora and young Ethiopian professionals balancing modern tech careers with traditional roots; watched on a phone, shared on family WhatsApp groups and social media.",
+    "intent": "At the end the viewer should feel pride in an ancestral craft and recognise that weaving and modern engineering share the same patience, precision and resilience.",
+    "director": ""
+  },
+  "style": {
+    "block": "Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood"
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Grandmother Emebet",
+      "description": "Emebet, an Ethiopian woman in her late seventies, deep-brown skin with fine wrinkles, short grey hair under a white cotton netela shawl with a narrow red and gold tibeb border, calm kind eyes, slender weathered hands",
+      "reference_prompt": "Character reference sheet of one elderly Ethiopian woman shown three times side by side: front view, three-quarter view and profile. Neutral warm-grey studio background, even soft light. She is in her late seventies, deep-brown skin with fine wrinkles, short grey hair under a white cotton netela shawl with a narrow red and gold tibeb border, calm kind eyes, slender weathered hands.",
+      "seed": 7001,
+      "real_person": false
+    },
+    {
+      "id": "c2",
+      "name": "Granddaughter Selam",
+      "description": "Selam, an Ethiopian woman in her mid twenties, medium-brown skin, natural black hair tied back, small gold stud earrings, cream knit sweater, a thin woven bracelet with a red and gold tibeb pattern on her left wrist, thoughtful expression",
+      "reference_prompt": "Character reference sheet of one young Ethiopian woman shown three times side by side: front view, three-quarter view and profile. Neutral warm-grey studio background, even soft light. She is in her mid twenties, medium-brown skin, natural black hair tied back, small gold stud earrings, cream knit sweater, a thin woven bracelet with a red and gold tibeb pattern on her left wrist.",
+      "seed": 7002,
+      "real_person": false
+    }
+  ],
+  "keyframes": {
+    "model": "flux-2-klein-4b",
+    "fallback_model": "flux-1-schnell",
+    "width": 1536,
+    "height": 1536,
+    "base_seed": 2026
+  },
+  "narration": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "style": "warm, nostalgic, slow-paced storytelling, like a granddaughter quietly remembering",
+    "fallback": "gtts",
+    "offset_s": 0.6
+  },
+  "moving_shots": {
+    "backend": "wan",
+    "wan": {
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "max_area": 399360,
+      "num_frames": 121,
+      "steps": 30,
+      "guidance": 5.0,
+      "base_seed": 2026
+    },
+    "kenburns_zoom": 0.1
+  },
+  "music": {
+    "model": "ACE-Step-1.5 acestep-v15-turbo",
+    "caption": "Instrumental Ethiopian cinematic score in the tizita mode: a solo washint flute melody over soft krar plucks and a low masinqo drone, slow and nostalgic, a warm modern ambient pad enters halfway, gentle build, soft resolution at the end, no vocals",
+    "lyrics": "[Instrumental]",
+    "bpm": 72,
+    "keyscale": "C major",
+    "candidates": 3,
+    "seeds": [11, 22, 33],
+    "chosen": "seed_22",
+    "chosen_reason": "Calmest washint melody, sits under the voice without fighting it, and ends softly for the end card."
+  },
+  "mix": {
+    "voice_lufs": -16,
+    "music_lufs": -23,
+    "target_lufs": -14,
+    "true_peak_db": -1.0,
+    "duck": { "threshold": 0.04, "ratio": 4, "attack_ms": 20, "release_ms": 450 }
+  },
+  "output": {
+    "fps": 24,
+    "snap_cuts_to_beat": true,
+    "end_card_s": 4,
+    "end_card_lines": ["For every grandmother who taught with her hands."],
+    "subtitle_max_chars_16x9": 42,
+    "subtitle_max_chars_9x16": 26
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "duration": 6,
+      "reason": "Places the story in an Ethiopian highland home and lets the score set a calm mood before any voice; radio-cut listeners asked for more room to breathe.",
+      "image_prompt": "Wide dawn view of a small Ethiopian highland village, eucalyptus trees, thin mist over green hills, smoke rising from a round thatched tukul, first warm light on the hills",
+      "motion_prompt": "slow drift to the right across the village, smoke rising gently, mist moving",
+      "characters": [],
+      "narration": "",
+      "music_cue": "Solo washint enters alone, slow and contemplative.",
+      "kenburns": "right"
+    },
+    {
+      "id": "s02",
+      "duration": 7,
+      "reason": "Opens on the craft itself: the hands carry the film's central image before we see a face.",
+      "image_prompt": "Extreme close-up of an elderly woman's weathered hands passing white cotton thread through a traditional wooden Ethiopian pit loom",
+      "motion_prompt": "the hands pull the thread through the warp, slow push-in",
+      "characters": ["c1"],
+      "narration": "እጆቿ ብዙ ታሪክ ይናገራሉ።",
+      "subtitle": "Her hands tell many stories.",
+      "music_cue": "Washint continues; soft krar plucks enter.",
+      "kenburns": "in"
+    },
+    {
+      "id": "s03",
+      "duration": 8,
+      "reason": "Introduces Emebet by name and ties her craft to how the family survived.",
+      "image_prompt": "Medium shot of Grandmother Emebet sitting at her wooden loom in a sunlit traditional room with mud walls, a shaft of window light, dust in the air",
+      "motion_prompt": "slow push-in towards her face as she weaves, dust motes drifting in the light",
+      "characters": ["c1"],
+      "narration": "ሴት አያቴ እማማ እመቤት፣ በነዚህ ጣቶቿ ቤተሰብ አስተዳድራለች።",
+      "subtitle": "My grandmother, Emama Emebet, provided for our family with these fingers.",
+      "music_cue": "Low masinqo drone joins under the melody.",
+      "kenburns": "in",
+      "focus": [0.45, 0.4]
+    },
+    {
+      "id": "s04",
+      "duration": 8,
+      "reason": "The tibeb pattern is the film's visual motif; it reappears later on Selam's wrist.",
+      "image_prompt": "Close-up of a colourful handwoven tibeb border in red, gold and green on white cotton cloth, threads catching the light",
+      "motion_prompt": "slow pan along the woven pattern, focus pulling from the edge to the centre",
+      "characters": [],
+      "narration": "እያንዳንዱ ጥለት፣ የእሷን ጥንካሬ እና ተስፋ የያዘ ነው።",
+      "subtitle": "Every pattern holds her strength and her hope.",
+      "music_cue": "Melody swells slightly; warmth builds.",
+      "kenburns": "left"
+    },
+    {
+      "id": "s05",
+      "duration": 6,
+      "reason": "Wordless bridge between the grandmother's world and Selam's; radio-cut feedback said this transition felt rushed.",
+      "image_prompt": "Close-up of a single red thread stretched across a wooden loom as the warm afternoon light fades to cool evening blue",
+      "motion_prompt": "very slow push-in along the thread, light shifting from warm to cool",
+      "characters": [],
+      "narration": "",
+      "music_cue": "Music thins to one held note; a soft modern ambient pad enters.",
+      "kenburns": "in"
+    },
+    {
+      "id": "s06",
+      "duration": 7,
+      "reason": "Introduces the second generation and the modern contrast at the film's midpoint.",
+      "image_prompt": "Medium shot of Selam at a wooden desk in a small modern apartment in Addis Ababa, looking at code on a laptop screen, a cup of Ethiopian coffee beside her, soft daylight",
+      "motion_prompt": "slow orbit around her, her eyes moving across the screen",
+      "characters": ["c2"],
+      "narration": "እኔ ደግሞ የራሴን መንገድ እየሠራሁ ነው።",
+      "subtitle": "And I am making my own path.",
+      "music_cue": "A steady, gentle modern rhythm under the washint.",
+      "kenburns": "out",
+      "focus": [0.4, 0.45]
+    },
+    {
+      "id": "s07",
+      "duration": 7,
+      "reason": "Pays off the tibeb motif: the pattern on Selam's wrist links the two worlds.",
+      "image_prompt": "Close-up of Selam's hands typing on a laptop keyboard, a thin woven bracelet with a red and gold tibeb pattern on her left wrist in sharp focus",
+      "motion_prompt": "slow pan following her fingers, the bracelet staying in focus",
+      "characters": ["c2"],
+      "narration": "ግን የሷ ጥበብ እና ትዕግስት፣ ሁሌም ከእኔ ጋር ነው።",
+      "subtitle": "But her craft and her patience are always with me.",
+      "music_cue": "Music builds, blending the masinqo with the ambient pad.",
+      "kenburns": "right",
+      "focus": [0.5, 0.78]
+    },
+    {
+      "id": "s08",
+      "duration": 6,
+      "reason": "The two generations touch; a wordless emotional turn so the image carries the moment before the closing line.",
+      "image_prompt": "Extreme close-up of two hands on the wooden beam of a traditional loom, no faces visible: a young woman's smooth hand with the cuff of a cream knit sweater and a thin woven red and gold tibeb bracelet rests on an elderly woman's deeply wrinkled hand at the edge of a white cotton netela with a red and gold border, both holding the same white thread",
+
+      "motion_prompt": "almost still, the young hand gently closes around the old one",
+      "characters": ["c1", "c2"],
+      "narration": "",
+      "music_cue": "Gentle climax: full melody over the pad.",
+      "kenburns": "in"
+    },
+    {
+      "id": "s09",
+      "duration": 8,
+      "reason": "Resolution: both generations at rest together in a coffee ceremony, where the closing line lands.",
+      "image_prompt": "Wide shot of elderly Grandmother Emebet and young Selam sitting together on a low traditional sofa during a coffee ceremony, a jebena coffee pot and small cups, smiling at each other, warm evening light",
+      "motion_prompt": "slow pull-out revealing the warm room, steam rising from the cups",
+      "characters": ["c1", "c2"],
+      "narration": "ትላንትናችን ዛሬያችንን ያሳምረዋል።",
+      "subtitle": "Our yesterday makes our today beautiful.",
+      "music_cue": "Melody resolves; instruments begin to fall away.",
+      "kenburns": "out"
+    },
+    {
+      "id": "s10",
+      "duration": 6,
+      "reason": "Closing image of the finished cloth: the work outlives the moment. The music resolves before the AI end card.",
+      "image_prompt": "A finished white netela shawl with a red and gold tibeb border hanging in a sunlit doorway, lifted gently by the breeze, hills beyond",
+      "motion_prompt": "the cloth sways slowly in the breeze, light flickering through it",
+      "characters": [],
+      "narration": "",
+      "music_cue": "Final washint phrase, long fade.",
+      "kenburns": "out"
+    }
+  ]
+}
