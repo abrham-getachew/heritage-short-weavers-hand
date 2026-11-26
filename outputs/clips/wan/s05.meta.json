@@ -1,0 +1,23 @@
+{
+  "inputs_hash": "f1fbc16973acc376379b59a648f6c2cf5ee7a15269eebeba8a5a8a6147e37c5a",
+  "inputs": {
+    "backend": "wan",
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "keyframe_sha256": "92fe1a2960d183036923f7f19cba6fcdf1075883b2be3dd524d6ee8ba1683ba8",
+    "prompt": "very slow push-in along the thread, light shifting from warm to cool. Close-up of a single red thread stretched across a wooden loom as the warm afternoon light fades to cool evening blue.",
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, text, subtitles, watermark, static frame, flicker, oversaturated, low quality",
+    "max_area": 399360,
+    "num_frames": 121,
+    "steps": 30,
+    "guidance": 5.0,
+    "seed": 573684394
+  },
+  "output_sha256": "1b41dd7354835e8da083088716cb5026b181ff10a97e3a841426f6b91d1a7ba5",
+  "created": "2026-11-26T12:55:14+00:00",
+  "run_id": "20261126T125514Z-e6637a",
+  "model_used": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "imported_from": "kaggle",
+  "gpu": "Tesla T4",
+  "gpu_seconds": 805.9,
+  "seed_sent": 573684394
+}

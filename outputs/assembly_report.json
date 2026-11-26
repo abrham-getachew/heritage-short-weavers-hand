@@ -1,5 +1,5 @@
 {
-  "run_id": "20261126T104732Z-716df5",
+  "run_id": "20261126T131550Z-983131",
   "title": "The Weaver's Hand",
   "film_s": 73.167,
   "timeline": [
@@ -24,8 +24,8 @@
       "end": 13.333333333333334,
       "narr_start": 6.433333333333333,
       "narr_dur": 3.37,
-      "source": "wan",
-      "clip": "outputs/clips/wan/s02.mp4"
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s02.mp4"
     },
     {
       "id": "s03",
@@ -36,8 +36,8 @@
       "end": 21.666666666666668,
       "narr_start": 13.933333333333334,
       "narr_dur": 6.92,
-      "source": "wan",
-      "clip": "outputs/clips/wan/s03.mp4"
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s03.mp4"
     },
     {
       "id": "s04",
@@ -48,8 +48,8 @@
       "end": 29.166666666666668,
       "narr_start": 22.26666666666667,
       "narr_dur": 5.11,
-      "source": "kenburns",
-      "clip": "outputs/clips/kenburns/s04.mp4"
+      "source": "wan",
+      "clip": "outputs/clips/wan/s04.mp4"
     },
     {
       "id": "s05",
@@ -60,8 +60,8 @@
       "end": 35.0,
       "narr_start": null,
       "narr_dur": null,
-      "source": "kenburns",
-      "clip": "outputs/clips/kenburns/s05.mp4"
+      "source": "wan",
+      "clip": "outputs/clips/wan/s05.mp4"
     },
     {
       "id": "s06",
@@ -84,8 +84,8 @@
       "end": 49.166666666666664,
       "narr_start": 43.1,
       "narr_dur": 4.83,
-      "source": "kenburns",
-      "clip": "outputs/clips/kenburns/s07.mp4"
+      "source": "wan",
+      "clip": "outputs/clips/wan/s07.mp4"
     },
     {
       "id": "s08",
@@ -96,8 +96,8 @@
       "end": 55.0,
       "narr_start": null,
       "narr_dur": null,
-      "source": "kenburns",
-      "clip": "outputs/clips/kenburns/s08.mp4"
+      "source": "wan",
+      "clip": "outputs/clips/wan/s08.mp4"
     },
     {
       "id": "s09",
@@ -120,8 +120,8 @@
       "end": 69.16666666666667,
       "narr_start": null,
       "narr_dur": null,
-      "source": "kenburns",
-      "clip": "outputs/clips/kenburns/s10.mp4"
+      "source": "wan",
+      "clip": "outputs/clips/wan/s10.mp4"
     }
   ],
   "score": "ACE-Step 1.5",
@@ -183,51 +183,51 @@
       "gemini-3.8-flash-tts"
     ],
     "motion": {
-      "wan": 3,
-      "kenburns": 7
+      "wan": 6,
+      "kenburns": 4
     },
     "score": "ACE-Step 1.5"
   },
   "outputs": {
     "9x16": {
       "file": "outputs/film_9x16.mp4",
-      "duration_s": 73.05,
+      "duration_s": 73.13,
       "lufs": -14.19,
       "true_peak_db": -1.4,
       "duck_depth_db": -9.75,
       "aac_correction_db": 0.0,
       "reframe": {
         "s01": "crop, slowed x1.16",
-        "s02": "crop, slowed x1.49",
-        "s03": "crop, slowed x1.50",
-        "s04": "crop",
-        "s05": "crop",
+        "s02": "crop",
+        "s03": "crop",
+        "s04": "crop, slowed x1.49",
+        "s05": "crop, slowed x1.16",
         "s06": "crop",
-        "s07": "crop",
-        "s08": "crop",
+        "s07": "crop, slowed x1.32",
+        "s08": "crop, slowed x1.16",
         "s09": "crop",
-        "s10": "crop"
+        "s10": "crop, slowed x1.16"
       },
       "size": "1080x1920"
     },
     "16x9": {
       "file": "outputs/film_16x9.mp4",
-      "duration_s": 73.05,
+      "duration_s": 73.13,
       "lufs": -14.19,
       "true_peak_db": -1.4,
       "duck_depth_db": -9.75,
       "aac_correction_db": 0.0,
       "reframe": {
         "s01": "crop, slowed x1.16",
-        "s02": "crop, slowed x1.49",
-        "s03": "crop, slowed x1.50",
-        "s04": "crop",
-        "s05": "crop",
+        "s02": "crop",
+        "s03": "crop",
+        "s04": "crop, slowed x1.49",
+        "s05": "crop, slowed x1.16",
         "s06": "crop",
-        "s07": "crop",
-        "s08": "crop",
+        "s07": "crop, slowed x1.32",
+        "s08": "crop, slowed x1.16",
         "s09": "crop",
-        "s10": "crop"
+        "s10": "crop, slowed x1.16"
       },
       "size": "1920x1080"
     }

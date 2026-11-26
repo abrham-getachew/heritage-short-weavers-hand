@@ -1,0 +1,23 @@
+{
+  "inputs_hash": "e32170e8b402a069e72661d86d575d4d2343ae1b7d1dc9d485afa3af87db4633",
+  "inputs": {
+    "backend": "wan",
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "keyframe_sha256": "c07d1a795da3ffc1987781c624eca63af4bca616716e496b03572fa27c5302e1",
+    "prompt": "the cloth sways slowly in the breeze, light flickering through it. A finished white netela shawl with a red and gold tibeb border hanging in a sunlit doorway, lifted gently by the breeze, hills beyond.",
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, text, subtitles, watermark, static frame, flicker, oversaturated, low quality",
+    "max_area": 399360,
+    "num_frames": 121,
+    "steps": 30,
+    "guidance": 5.0,
+    "seed": 1416865118
+  },
+  "output_sha256": "b36e77626680a00bb71688b655ebcb6d3f536a53cdf6be7c8fb1c37a09b298de",
+  "created": "2026-11-26T12:55:14+00:00",
+  "run_id": "20261126T125514Z-e6637a",
+  "model_used": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "imported_from": "kaggle",
+  "gpu": "Tesla T4",
+  "gpu_seconds": 806.88,
+  "seed_sent": 1416865118
+}

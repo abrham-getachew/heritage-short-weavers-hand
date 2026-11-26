@@ -1,0 +1,23 @@
+{
+  "inputs_hash": "9b59d8fed4e86417741795a3fae6048eced3b76dc8be2869419b4da8891f2ed2",
+  "inputs": {
+    "backend": "wan",
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "keyframe_sha256": "5af3ddea1e22de1e2091d4eb1e61b8a034f22579e48df5f7591c3e08b2251b62",
+    "prompt": "almost still, the young hand gently closes around the old one. Extreme close-up of two hands on the wooden beam of a traditional loom, no faces visible: a young woman's smooth hand with the cuff of a cream knit sweater and a thin woven red and gold tibeb bracelet rests on an elderly woman's deeply wrinkled hand at the edge of a white cotton netela with a red and gold border, both holding the same white thread.",
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, text, subtitles, watermark, static frame, flicker, oversaturated, low quality",
+    "max_area": 399360,
+    "num_frames": 121,
+    "steps": 30,
+    "guidance": 5.0,
+    "seed": 1107175456
+  },
+  "output_sha256": "37b4499fa1b699df2cc2494aebabcf2618439fca1b282b8f2b6fc6230ec5d5d9",
+  "created": "2026-11-26T12:55:14+00:00",
+  "run_id": "20261126T125514Z-e6637a",
+  "model_used": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "imported_from": "kaggle",
+  "gpu": "Tesla T4",
+  "gpu_seconds": 806.34,
+  "seed_sent": 1107175456
+}

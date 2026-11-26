@@ -1,0 +1,23 @@
+{
+  "inputs_hash": "20e049f3fb857185ac79b43adf27e7da834dc3d832fd34f4d61440f66d26ee8a",
+  "inputs": {
+    "backend": "wan",
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "keyframe_sha256": "914858db44ce6124ca972bb92430f532b2184311d28d0ce52eafc198d852ad0c",
+    "prompt": "slow pan along the woven pattern, focus pulling from the edge to the centre. Close-up of a colourful handwoven tibeb border in red, gold and green on white cotton cloth, threads catching the light.",
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, text, subtitles, watermark, static frame, flicker, oversaturated, low quality",
+    "max_area": 399360,
+    "num_frames": 121,
+    "steps": 30,
+    "guidance": 5.0,
+    "seed": 150874306
+  },
+  "output_sha256": "19113a090b3b0a9db3541c75174ca4f96b3bd90fcb8e25440ad55b799e98257e",
+  "created": "2026-11-26T12:55:14+00:00",
+  "run_id": "20261126T125514Z-e6637a",
+  "model_used": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "imported_from": "kaggle",
+  "gpu": "Tesla T4",
+  "gpu_seconds": 809.22,
+  "seed_sent": 150874306
+}
