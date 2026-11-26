@@ -36,8 +36,10 @@ Measured from `runs.jsonl`. The table between the markers is generated: run
     FLUX.1 schnell $0.0000528 per 512×512 tile + $0.0001056 per step (a 1024² image at 4 steps is about $0.00063);
     FLUX.2 klein 4B $0.000059 per input tile + $0.000287 per output tile (a 1536² keyframe with 2 references is
     about $0.0027).
-  - Gemini 3.8 Flash TTS: free tier; no list price is recorded in the log (`cost_usd: null`). **TODO (you):** add
-    the paid rate from ai.google.dev/pricing if you want the comparison.
+  - Gemini 3.8 Flash TTS: free tier, so the log records `cost_usd: null`. The paid rate is $0.50 per 1M text
+    tokens in and $9.00 per 1M audio tokens out through 31 Dec 2026 (Google Cloud Text-to-Speech pricing page,
+    checked 2026-11-26). The 6 narration lines are about 28 s of audio, so even at a generous token count per
+    second this is a few cents at most.
   - Kaggle GPU time is free; the list-price equivalent assumes **$0.35 per T4 GPU-hour** (an on-demand cloud T4
     rate, an assumption; change `PRICES["t4_gpu_hour"]` in `pipeline/utils.py` if you use another).
   - Wan ran on **2×T4 at once** (`device_map="balanced"`), so its real list-price equivalent is double the
@@ -49,9 +51,9 @@ Measured from `runs.jsonl`. The table between the markers is generated: run
 ## Free-tier limits found
 | Provider | Limit stated | What I hit |
 |---|---|---|
-| Cloudflare Workers AI | 10,000 Neurons/day free. A 1536² klein keyframe is about 250 Neurons, so about 40 images/day | **TODO (you):** any 429 in `runs.jsonl`? (`Select-String runs.jsonl -Pattern '"status": "error"'`) |
-| Gemini API (TTS) | free tier, per-minute and per-day request limits | 503 (overloaded) and 403 on the first day (F1); later all 6 lines succeeded, s09 after one automatic retry |
-| Kaggle | about 30 GPU-hours/week, phone verification for GPU and internet | Wan: 132 min of logged generation on 2×T4, plus at least 20 min of failed runs and two lost sessions (F16–F19, F23). ACE-Step: about 2 min (load 46 s, 3 candidates in 41 s). **TODO (you):** hours left this week, from the Kaggle quota panel |
+| Cloudflare Workers AI | 10,000 Neurons/day free. A 1536² klein keyframe is about 250 Neurons, so about 40 images/day | No limit hit: 16 FLUX.2 klein images in total (4 reference, 11 keyframes, 1 smoke test). The 12 errors in `runs.jsonl` are 6 TLS errors (F2) and 6 HTTP 400s for the schnell seed (F3), not quota |
+| Gemini API (TTS) | free tier, per-minute and per-day request limits | 503 (overloaded) and 403 on the first day (F1). Then the per-minute limit: HTTP 429 *"limit: 3 requests per minute"* on s09, which the automatic retry handled |
+| Kaggle | about 30 GPU-hours/week, phone verification for GPU and internet | Wan: 132 min of logged generation on 2×T4, plus at least 20 min of failed runs and two lost sessions (F16–F19, F23). ACE-Step: about 2 min (load 46 s, 3 candidates in 41 s). The weekly quota was never the blocker; lost sessions were |
 
 ## Frontier comparison
 No frontier lane (Omni Flash, Nano Banana, Lyria 3.5) was available to this project, so no frontier

@@ -14,7 +14,8 @@ file, or a test in `tests/test_pipeline.py`. Newest entries go at the bottom.
   narration stage falls back to gTTS **for that line only** and logs every attempt.
   `python run.py --retry-fallbacks` tries Gemini again later.
 - **Resolved:** in run `20261125T172406Z-4451b2`, Gemini 3.8 Flash TTS produced all 6 lines (5.0–8.3 s per
-  call). s09 failed once and succeeded on the automatic retry (14.7 s). No line needed gTTS.
+  call). s09 hit the free tier's limit once (HTTP 429, *"limit: 3 requests per minute"*) and succeeded on the
+  automatic retry (14.7 s). No line needed gTTS.
 - **The tool had moved:** the current model is `gemini-3.8-flash-tts` on the **Interactions API**
   (`/v1beta/interactions`, `speech_config`, a style passed as `speech_metadata`). The old
   `generateContent` + `responseModalities` call shape is no longer what the docs show.
@@ -170,8 +171,9 @@ file, or a test in `tests/test_pipeline.py`. Newest entries go at the bottom.
 ### F20. Wrong person in s08
 - **What happened:** reviewing the film showed s08 ("two generations touch") with a middle-aged woman in a shawl
   instead of Selam. With both reference portraits attached, the model drew two faces.
-- **Fix:** a hands-only prompt (young hand, cream sweater cuff, tibeb bracelet, on an old weathered hand) with
-  no character references. Run `20261126T075355Z-b0df8f` regenerated **only s08** (1 model call, 8.99 s;
+- **Fix:** a hands-only prompt that says *"no faces visible"* (young hand, cream sweater cuff, tibeb bracelet, on
+  an old weathered hand at the edge of a netela). Both portraits are still attached as references, which keeps
+  the two characters' skin tones and clothing; only the faces are gone (see `outputs/keyframes/s08.meta.json`). Run `20261126T075355Z-b0df8f` regenerated **only s08** (1 model call, 8.99 s;
   `keyframes 1 generated, 9 cached`). The s08 Wan clip already being made from the old image was dropped from
   the Kaggle run, because the import would have rejected it as stale.
 
@@ -222,3 +224,12 @@ file, or a test in `tests/test_pipeline.py`. Newest entries go at the bottom.
   Test: `test_per_shot_kenburns_override_beats_a_fresh_wan_clip`.
 - **Lesson:** image-to-video drifts most at the end of a clip, on long holds on a face, and in scenes with two
   people. Review every clip before the cut (EXPERIMENTS.md E12).
+
+### F26. Three tests failed after the storyboard switched 4 shots to Ken Burns
+- **What happened:** a check before pushing to GitHub ran `pytest` on the final project: **3 failed, 25 passed**.
+  The Wan tests packed and imported s02, but s02 now has `motion_backend: "kenburns"` (F25), so it was no longer
+  packed (6 Wan jobs instead of 10).
+- **Cause:** the `sb` test fixture read the real `storyboard.json`, so the film's editing choices leaked into
+  tests about the pipeline.
+- **Fix:** the fixture removes per-shot motion overrides before each test, and a separate check still validates
+  the real file as it is. **28 passed.**

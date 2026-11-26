@@ -96,8 +96,8 @@ still need your run and, where people are involved, your audience.
 - **Result so far (no A/B yet):** in the final film Emebet has the same face and the same white netela with a
   red-and-gold border in s02, s03 and s09, and Selam the same face and cream sweater in s06, s07 and s09. The one
   failure was s08, where attaching **both** portraits produced a third face (FAILURES.md F20).
-- **Decision:** keep portrait conditioning; for a shot with two characters' hands only, send no portraits and
-  describe the hands instead. **TODO (you):** the text-only A/B with three people, if time allows.
+- **Decision:** keep portrait conditioning. When two characters share a close shot, ask for hands only
+  (*"no faces visible"*): the portraits still carry skin tone and clothing, without a third face appearing. **TODO (you):** the text-only A/B with three people, if time allows.
 
 ### E9. Wan 2.2 at 480p on a Kaggle T4: what does a clip cost?
 - **Hypothesis:** a 121-frame 480p clip with 30 steps fits the T4 and takes minutes, not hours.
@@ -118,8 +118,8 @@ still need your run and, where people are involved, your audience.
 - **How:** three seeds (11, 22, 33) from the notebook. Listen to each under the narration with
   `python run.py --radio-cut` after setting `music.chosen`.
 - **Result:** the three 75 s candidates took 17 s, 12 s and 12 s on one T4 (model load 46 s; FAILURES.md F15).
-- **Decision:** `music.chosen` = `seed_22`. **TODO (you):** paste your `music.chosen_reason` from storyboard.json
-  here.
+- **Decision:** `music.chosen` = `seed_22`: *"Calmest washint melody, sits under the voice without fighting it,
+  and ends softly for the end card."* (`music.chosen_reason`). Under the final voice it ducks by -9.75 dB (E2).
 
 ### E11. Do beat-snapped cuts feel better than the planned durations? **TODO (you)**
 - **Hypothesis:** cutting on the beat of the score (`output.snap_cuts_to_beat: true`) makes the edit feel

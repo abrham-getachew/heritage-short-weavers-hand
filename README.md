@@ -35,11 +35,12 @@ mean `python run.py --offline` rebuilds both films without any API key.
 | `python run.py --radio-cut` | Narration + score over black (`outputs/radio_cut.mp4`) for the first audience test |
 | `python run.py --preview` | Half-resolution films for quick review |
 | `python run.py --pack` | Also writes `outputs/kaggle_bundle.zip` for the GPU notebooks |
-| `python run.py --import-kaggle wan_out.zip` | Imports Wan clips / ACE-Step candidates, then assembles |
+| `python run.py --import-kaggle <full path>\wan_out.zip` | Imports Wan clips / ACE-Step candidates, then assembles (stops if the path is wrong) |
+| `python -m pipeline.kaggle import-wan-clip FILE --shot s04 --seconds N [--estimated]` | Imports one downloaded Wan clip when the notebook's log was lost |
 | `python run.py --retry-fallbacks` | Retries the main model for outputs a fallback made (e.g. gTTS lines) |
 | `python -m pipeline.keyframes --dry-run` | Shows each composed prompt, seed, references and cache state |
 | `python -m pipeline.report --write` | Rebuilds the measured cost/latency table in COSTS.md from `runs.jsonl` |
-| `python -m pytest -q` | 24 tests, no network or keys needed |
+| `python -m pytest -q` | 28 tests, no network or keys needed |
 
 ## The GPU stages (Kaggle)
 
@@ -48,10 +49,16 @@ Wan 2.2 and ACE-Step 1.5 need a GPU, so they run on a free Kaggle T4 and come ba
 1. `python run.py --pack` writes `outputs/kaggle_bundle.zip`: the storyboard, a manifest, and only the keyframes
    whose Wan clip is missing or stale.
 2. On Kaggle, create a Dataset from that zip. Open `notebooks/wan22_ti2v_kaggle.ipynb` and
-   `notebooks/ace_step_kaggle.ipynb`, attach the dataset, set GPU T4 and Internet on, then *Save & Run All*.
+   `notebooks/ace_step_kaggle.ipynb`, attach the dataset, set GPU **T4 x2** and Internet on, then
+   *Save Version → Save & Run All (Commit)*, which runs in the background so a closed tab cannot kill it.
+   On a T4 the Wan notebook runs the transformer in float16, the text encoder in bfloat16 and the VAE in float16
+   (about 13.5 min per 5 s clip; FAILURES.md F16–F23).
 3. Download `wan_out.zip` / `music_out.zip` and run `python run.py --import-kaggle <zip>`. The notebooks'
    logs (seed, steps, GPU, latency) are appended to `runs.jsonl`.
 4. Listen to `outputs/music/candidates/`, set `music.chosen` and `music.chosen_reason` in `storyboard.json`.
+5. Watch every Wan clip in the film. If one drifts (extra limbs, a changing face), set `"motion_backend":
+   "kenburns"` and a `motion_note` on that shot; it then uses the Ken Burns move and is no longer packed
+   (this film: 6 shots Wan, 4 Ken Burns; FAILURES.md F25).
 
 Until a fresh Wan clip exists, a shot uses a Ken Burns move over its keyframe, and until a score is chosen the
 film uses a clearly labelled procedural placeholder. The film never blocks on the GPU queue.

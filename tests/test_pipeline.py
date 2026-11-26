@@ -26,7 +26,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.fixture
 def sb() -> dict:
-    return json.loads((ROOT / "storyboard.json").read_text(encoding="utf-8"))
+    """The project's storyboard without per-shot motion overrides. Those are this film's editing choices
+    (FAILURES.md F25); the tests exercise the pipeline, so every shot starts on the film-wide backend."""
+    data = json.loads((ROOT / "storyboard.json").read_text(encoding="utf-8"))
+    for shot in data["shots"]:
+        shot.pop("motion_backend", None)
+        shot.pop("motion_note", None)
+    return data
 
 
 def runs() -> list[dict]:
@@ -82,6 +88,7 @@ def cf_env(monkeypatch):
 # --- contract ----------------------------------------------------------------
 
 def test_storyboard_is_valid_and_in_runtime(sb):
+    utils.load_storyboard()                 # the real file, overrides included
     utils.validate_storyboard(sb)
     assert 60 <= utils.film_runtime(sb) <= 90
     assert 8 <= len(sb["shots"]) <= 12
