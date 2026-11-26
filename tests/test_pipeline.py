@@ -350,3 +350,37 @@ def test_manual_wan_clip_import_checks_length_and_logs_honestly(sb, tmp_path):
     media.run_ffmpeg(["-f", "lavfi", "-i", "testsrc=size=608x608:rate=24", "-frames:v", 48, "-pix_fmt", "yuv420p", short])
     with pytest.raises(SystemExit):
         kaggle.import_wan_clip(sb, short, shot_id="s03", seconds=760, estimated=True, where="x")
+
+
+def test_kaggle_import_refuses_missing_or_foreign_paths(sb, tmp_path):
+    with pytest.raises(kaggle.KaggleImportError, match="does not exist"):
+        kaggle.import_results(sb, tmp_path / "wan_out.zip")
+    other = tmp_path / "not_kaggle"
+    other.mkdir()
+    (other / "readme.txt").write_text("hello")
+    with pytest.raises(kaggle.KaggleImportError, match="wan_runs.jsonl"):
+        kaggle.import_results(sb, other)
+
+
+def test_per_shot_kenburns_override_beats_a_fresh_wan_clip(sb, tmp_path):
+    make_assets(sb)
+    shot = sb["shots"][1]
+    kb, _ = moving_shots.ensure_kenburns(sb, shot)
+    wan = moving_shots.wan_path(shot["id"])
+    wan.parent.mkdir(parents=True, exist_ok=True)
+    wan.write_bytes(kb.read_bytes())
+    utils.write_meta(wan, moving_shots.wan_inputs(sb, shot))
+    assert moving_shots.best_clip(sb, shot)[1] == "wan"
+    sb2 = copy.deepcopy(sb)
+    sb2["shots"][1]["motion_backend"] = "kenburns"
+    sb2["shots"][1]["motion_note"] = "Wan clip added an extra arm in the last second."
+    utils.validate_storyboard(sb2)
+    assert moving_shots.best_clip(sb2, sb2["shots"][1])[1] == "kenburns"
+    _, manifest = kaggle.pack(sb2, all_shots=True, out=tmp_path / "b.zip")
+    assert "s02" not in [j["shot_id"] for j in manifest["wan_jobs"]]
+    report = moving_shots.run(sb2)
+    assert "s02" not in report.fallback and any("by choice" in n and "s02" in n for n in report.notes)
+    sb3 = copy.deepcopy(sb2)
+    del sb3["shots"][1]["motion_note"]
+    with pytest.raises(utils.StoryboardError, match="motion_note"):
+        utils.validate_storyboard(sb3)

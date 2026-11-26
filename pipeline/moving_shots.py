@@ -74,9 +74,14 @@ def kenburns_inputs(sb: dict, shot: dict) -> dict | None:
             "short_side": KB_SHORT_SIDE}
 
 
+def backend_for(sb: dict, shot: dict) -> str:
+    """The shot's own motion_backend if set (e.g. kenburns after a bad Wan clip), else the film-wide backend."""
+    return shot.get("motion_backend") or sb["moving_shots"]["backend"]
+
+
 def best_clip(sb: dict, shot: dict) -> tuple[Path | None, str | None]:
-    """The clip assembly should use: a fresh Wan clip if the backend is wan, else a fresh Ken Burns clip."""
-    if sb["moving_shots"]["backend"] == "wan":
+    """The clip assembly should use: a fresh Wan clip if the shot's backend is wan, else a fresh Ken Burns clip."""
+    if backend_for(sb, shot) == "wan":
         wi = wan_inputs(sb, shot)
         if wi and utils.is_fresh(wan_path(shot["id"]), wi):
             return wan_path(shot["id"]), "wan"
@@ -132,10 +137,12 @@ def ensure_kenburns(sb: dict, shot: dict, force: bool = False) -> tuple[Path, bo
 def run(sb: dict, *, shots: list[str] | None = None, force: bool = False, offline: bool = False,
         **_: object) -> utils.StageReport:
     report = utils.StageReport(STAGE)
-    use_wan = sb["moving_shots"]["backend"] == "wan"
-    need_wan = []
+    need_wan, chosen_kb = [], []
     for shot in utils.select_shots(sb, shots):
         sid = shot["id"]
+        use_wan = backend_for(sb, shot) == "wan"
+        if not use_wan and sb["moving_shots"]["backend"] == "wan":
+            chosen_kb.append(sid)
         if use_wan:
             wi = wan_inputs(sb, shot)
             if wi and utils.is_fresh(wan_path(sid), wi):
@@ -150,6 +157,8 @@ def run(sb: dict, *, shots: list[str] | None = None, force: bool = False, offlin
         (report.generated if generated else report.cached).append(sid)
         if use_wan:
             report.fallback.append(sid)
+    if chosen_kb:
+        report.notes.append(f"Ken Burns by choice (motion_backend in storyboard.json): {', '.join(chosen_kb)}")
     if need_wan:
         report.notes.append(f"{len(need_wan)} shot(s) use Ken Burns until a fresh Wan clip is imported: "
                             f"{', '.join(need_wan)}. Run `python run.py --pack` and the Kaggle notebook.")

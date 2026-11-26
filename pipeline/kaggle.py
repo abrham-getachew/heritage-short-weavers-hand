@@ -35,6 +35,8 @@ def pack(sb: dict, *, all_shots: bool = False, out: Path = BUNDLE) -> tuple[Path
     film_s = utils.film_runtime(sb)
     wan_jobs = []
     for shot in sb["shots"]:
+        if moving_shots.backend_for(sb, shot) != "wan":
+            continue                                  # Ken Burns chosen for this shot (motion_backend)
         inputs = moving_shots.wan_inputs(sb, shot)
         if inputs is None:
             log.warning("%s: no keyframe yet, not packed", shot["id"])
@@ -77,8 +79,16 @@ def _read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+class KaggleImportError(Exception):
+    """The given Kaggle output is missing or is not a Kaggle output."""
+
+
 def import_results(sb: dict, src: Path) -> dict:
     """Import Wan clips and ACE-Step candidates from a Kaggle output zip or folder."""
+    src = Path(src)
+    if not src.exists():                     # a wrong path used to import nothing, silently (FAILURES.md F24)
+        raise KaggleImportError(f"{src} does not exist. Give the full path, e.g. $HOME\\Downloads\\wan_out.zip")
+    given = src
     if src.is_file() and src.suffix == ".zip":
         dest = utils.WORK_DIR / "kaggle_import" / datetime.now().strftime("%Y%m%d_%H%M%S")
         dest.mkdir(parents=True, exist_ok=True)
@@ -122,6 +132,8 @@ def import_results(sb: dict, src: Path) -> dict:
             utils.write_meta(dst, r.get("inputs", {}), model_used=r.get("model"), imported_from="kaggle",
                              gpu=r.get("gpu"), gpu_seconds=r.get("latency_s"))
             summary["music_imported"].append(dst.stem)
+    if not any(src.rglob("wan_runs.jsonl")) and not any(src.rglob("music_runs.jsonl")):
+        raise KaggleImportError(f"No wan_runs.jsonl or music_runs.jsonl inside {given}: is this the Kaggle output?")
     return summary
 
 
@@ -141,6 +153,34 @@ def import_music_file(sb: dict, src: Path, *, seed: int, seconds: float, where: 
     return dst
 
 
+def import_wan_clip(sb: dict, src: Path, *, shot_id: str, seconds: float, estimated: bool, where: str) -> Path:
+    """Fallback when a Kaggle session ended before wan_runs.jsonl was downloaded: import a clip that was made
+    from the CURRENT keyframe and Wan settings (the manifest inputs), with an honest log line."""
+    shots = {s["id"]: s for s in sb["shots"]}
+    if shot_id not in shots:
+        raise SystemExit(f"unknown shot id {shot_id}")
+    inputs = moving_shots.wan_inputs(sb, shots[shot_id])
+    if inputs is None:
+        raise SystemExit(f"{shot_id}: no keyframe")
+    expected = inputs["num_frames"] / utils.FPS
+    dur = media.duration(src)
+    if abs(dur - expected) > 0.5:
+        raise SystemExit(f"{src.name} is {dur:.2f}s, a Wan clip with {inputs['num_frames']} frames is {expected:.2f}s")
+    w, h = media.video_size(src)
+    dst = moving_shots.wan_path(shot_id)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+    source = ("estimated, the Kaggle log was lost with the session" if estimated else "measured")
+    utils.write_meta(dst, inputs, model_used=inputs["model"], imported_from=f"manual: {where}", manual=True,
+                     seed_sent=inputs["seed"])
+    utils.log_run(stage="moving_shots", provider="kaggle", model=inputs["model"], shot_id=shot_id,
+                  parameters={k: inputs[k] for k in ("prompt", "max_area", "num_frames", "steps", "guidance")},
+                  seed=inputs["seed"], latency_s=seconds, cost_usd=None,
+                  cost_basis="Kaggle free GPU (list-price equivalent in COSTS.md)", output_path=dst,
+                  extra={"manual": True, "gpu": where, "latency_source": source, "width": w, "height": h})
+    return dst
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="python -m pipeline.kaggle")
@@ -154,12 +194,23 @@ def main(argv: list[str] | None = None) -> int:
     mf.add_argument("--seed", type=int, required=True)
     mf.add_argument("--seconds", type=float, required=True, help="generation time you measured")
     mf.add_argument("--where", default="ACE-Step Gradio UI")
+    wc = sub.add_parser("import-wan-clip", help="import a Wan clip whose Kaggle log was lost")
+    wc.add_argument("file", type=Path)
+    wc.add_argument("--shot", required=True)
+    wc.add_argument("--seconds", type=float, required=True, help="generation time per clip")
+    wc.add_argument("--estimated", action="store_true", help="the time is an estimate, not a measurement")
+    wc.add_argument("--where", default="Kaggle Tesla T4 x2")
     args = p.parse_args(argv)
     try:
         sb = utils.load_storyboard()
     except utils.StoryboardError as exc:
         log.error("%s", exc)
         return 2
+    if args.cmd == "import-wan-clip":
+        dst = import_wan_clip(sb, args.file, shot_id=args.shot, seconds=args.seconds, estimated=args.estimated,
+                              where=args.where)
+        print(f"Imported {utils.rel(dst)} for {args.shot}; it is used from the next assembly on.")
+        return 0
     if args.cmd == "import-music-file":
         dst = import_music_file(sb, args.file, seed=args.seed, seconds=args.seconds, where=args.where)
         print(f"Imported {utils.rel(dst)}; set music.chosen to '{dst.stem}' to use it.")
@@ -172,7 +223,11 @@ def main(argv: list[str] | None = None) -> int:
               f"music seeds needed: {mj['seeds'] if mj else 'none'}")
         print("Upload it to Kaggle as a Dataset, attach it to the notebooks in notebooks/, run, download the output.")
         return 0
-    s = import_results(sb, args.path)
+    try:
+        s = import_results(sb, args.path)
+    except KaggleImportError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     print(f"Imported Wan clips: {s['wan_imported'] or 'none'}; stale (skipped): {s['wan_stale'] or 'none'}; "
           f"music candidates: {s['music_imported'] or 'none'}; runs.jsonl lines added: {s['log_lines']}")
     if s["music_imported"]:

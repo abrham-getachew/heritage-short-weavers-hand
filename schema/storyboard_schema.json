@@ -189,11 +189,17 @@
         "music_cue": { "type": "string", "minLength": 3 },
         "seed": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
         "kenburns": { "enum": ["in", "out", "left", "right", "none"] },
+        "motion_backend": {
+          "enum": ["wan", "kenburns"],
+          "description": "Override moving_shots.backend for this shot, e.g. kenburns when the Wan clip showed artifacts. Needs motion_note."
+        },
+        "motion_note": { "type": "string", "minLength": 10, "description": "Why this shot overrides the motion backend." },
         "focus": {
           "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 2, "maxItems": 2,
           "description": "[x, y] point (0-1) kept in frame when cropping to 9:16 or 16:9. Default [0.5, 0.5]."
         }
       },
+      "dependentRequired": { "motion_backend": ["motion_note"] },
       "if": { "properties": { "narration": { "pattern": "\\S" } }, "required": ["narration"] },
       "then": { "required": ["subtitle"], "properties": { "subtitle": { "pattern": "\\S" } } }
     }

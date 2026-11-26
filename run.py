@@ -55,7 +55,11 @@ def main(argv: list[str] | None = None) -> int:
           f"{utils.film_runtime(sb):g}s planned")
 
     if args.import_kaggle:
-        s = kaggle.import_results(sb, args.import_kaggle)
+        try:
+            s = kaggle.import_results(sb, args.import_kaggle)
+        except kaggle.KaggleImportError as exc:
+            print(f"Kaggle import failed, nothing was run.\n{exc}", file=sys.stderr)
+            return 2
         print(f"kaggle import: wan {s['wan_imported']}, stale {s['wan_stale']}, music {s['music_imported']}")
 
     if args.only:
