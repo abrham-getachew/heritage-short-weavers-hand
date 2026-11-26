@@ -1,0 +1,17 @@
+{
+  "inputs_hash": "4dfdaa0510a4483b35a884f736699c7edd360ef7ba1cf3c47ee252fde3a32707",
+  "inputs": {
+    "text": "እጆቿ ብዙ ታሪክ ይናገራሉ።",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "style": "warm, nostalgic, slow-paced storytelling, like a granddaughter quietly remembering",
+    "fallback": "gtts",
+    "language_code": "am"
+  },
+  "output_sha256": "6cc3c5cbb1b3acf66ddcf8d5cc3d97c2d10b9893e79cca3143a837daab44b81b",
+  "created": "2026-11-25T17:27:35+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "gemini-3.8-flash-tts",
+  "fallback": false
+}

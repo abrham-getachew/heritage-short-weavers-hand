@@ -1,0 +1,22 @@
+{
+  "inputs_hash": "d6fa23326c0919a7cd3c3a9ed976b164e8f0da33613cd88b96f18c7eb27eb412",
+  "inputs": {
+    "backend": "wan",
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "keyframe_sha256": "2d4605779d00e268629566461a8e2e95feef5b1cb2678ccbeac41411690773fc",
+    "prompt": "slow push-in towards her face as she weaves, dust motes drifting in the light. Medium shot of Grandmother Emebet sitting at her wooden loom in a sunlit traditional room with mud walls, a shaft of window light, dust in the air.",
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, text, subtitles, watermark, static frame, flicker, oversaturated, low quality",
+    "max_area": 399360,
+    "num_frames": 121,
+    "steps": 30,
+    "guidance": 5.0,
+    "seed": 1902376195
+  },
+  "output_sha256": "e93ae39bb5a641ea80941651af699367113bca1280e5c6fa273916011a458c1e",
+  "created": "2026-11-26T10:47:13+00:00",
+  "run_id": "20261126T104711Z-a0394f",
+  "model_used": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "imported_from": "manual: Kaggle Tesla T4 x2",
+  "manual": true,
+  "seed_sent": 1902376195
+}

@@ -1,0 +1,19 @@
+{
+  "inputs_hash": "cb1944a5bee460f45f2072cb51c74f7aa7d893ddc23f628a6d5ef1578598b05c",
+  "inputs": {
+    "model": "ACE-Step-1.5 acestep-v15-turbo",
+    "caption": "Instrumental Ethiopian cinematic score in the tizita mode: a solo washint flute melody over soft krar plucks and a low masinqo drone, slow and nostalgic, a warm modern ambient pad enters halfway, gentle build, soft resolution at the end, no vocals",
+    "lyrics": "[Instrumental]",
+    "bpm": 72,
+    "keyscale": "C major",
+    "duration": 75,
+    "seed": 22
+  },
+  "output_sha256": "fc2f28cd44301d0b13458a86f5893b9abfde9c2689a859aa86322b0e1f1a9178",
+  "created": "2026-11-26T05:05:13+00:00",
+  "run_id": "20261126T050510Z-73ce9d",
+  "model_used": "ACE-Step-1.5 acestep-v15-turbo",
+  "imported_from": "kaggle",
+  "gpu": "Tesla T4",
+  "gpu_seconds": 12.05
+}

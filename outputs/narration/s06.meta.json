@@ -1,0 +1,17 @@
+{
+  "inputs_hash": "bb6d7b940f4b7edce5d0b0f2373d94695fae07b2bf76ea11471f9307e8ac37f7",
+  "inputs": {
+    "text": "እኔ ደግሞ የራሴን መንገድ እየሠራሁ ነው።",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "style": "warm, nostalgic, slow-paced storytelling, like a granddaughter quietly remembering",
+    "fallback": "gtts",
+    "language_code": "am"
+  },
+  "output_sha256": "b513eab6017162e033a33b5b7c28296fabb17ceb5e21609e7fa7ddf13bdf438e",
+  "created": "2026-11-25T17:27:55+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "gemini-3.8-flash-tts",
+  "fallback": false
+}

@@ -1,0 +1,239 @@
+{
+  "run_id": "20261126T104732Z-716df5",
+  "title": "The Weaver's Hand",
+  "film_s": 73.167,
+  "timeline": [
+    {
+      "id": "s01",
+      "start_f": 0,
+      "end_f": 140,
+      "frames": 140,
+      "start": 0.0,
+      "end": 5.833333333333333,
+      "narr_start": null,
+      "narr_dur": null,
+      "source": "wan",
+      "clip": "outputs/clips/wan/s01.mp4"
+    },
+    {
+      "id": "s02",
+      "start_f": 140,
+      "end_f": 320,
+      "frames": 180,
+      "start": 5.833333333333333,
+      "end": 13.333333333333334,
+      "narr_start": 6.433333333333333,
+      "narr_dur": 3.37,
+      "source": "wan",
+      "clip": "outputs/clips/wan/s02.mp4"
+    },
+    {
+      "id": "s03",
+      "start_f": 320,
+      "end_f": 520,
+      "frames": 200,
+      "start": 13.333333333333334,
+      "end": 21.666666666666668,
+      "narr_start": 13.933333333333334,
+      "narr_dur": 6.92,
+      "source": "wan",
+      "clip": "outputs/clips/wan/s03.mp4"
+    },
+    {
+      "id": "s04",
+      "start_f": 520,
+      "end_f": 700,
+      "frames": 180,
+      "start": 21.666666666666668,
+      "end": 29.166666666666668,
+      "narr_start": 22.26666666666667,
+      "narr_dur": 5.11,
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s04.mp4"
+    },
+    {
+      "id": "s05",
+      "start_f": 700,
+      "end_f": 840,
+      "frames": 140,
+      "start": 29.166666666666668,
+      "end": 35.0,
+      "narr_start": null,
+      "narr_dur": null,
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s05.mp4"
+    },
+    {
+      "id": "s06",
+      "start_f": 840,
+      "end_f": 1020,
+      "frames": 180,
+      "start": 35.0,
+      "end": 42.5,
+      "narr_start": 35.6,
+      "narr_dur": 3.6,
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s06.mp4"
+    },
+    {
+      "id": "s07",
+      "start_f": 1020,
+      "end_f": 1180,
+      "frames": 160,
+      "start": 42.5,
+      "end": 49.166666666666664,
+      "narr_start": 43.1,
+      "narr_dur": 4.83,
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s07.mp4"
+    },
+    {
+      "id": "s08",
+      "start_f": 1180,
+      "end_f": 1320,
+      "frames": 140,
+      "start": 49.166666666666664,
+      "end": 55.0,
+      "narr_start": null,
+      "narr_dur": null,
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s08.mp4"
+    },
+    {
+      "id": "s09",
+      "start_f": 1320,
+      "end_f": 1520,
+      "frames": 200,
+      "start": 55.0,
+      "end": 63.333333333333336,
+      "narr_start": 55.6,
+      "narr_dur": 3.96,
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s09.mp4"
+    },
+    {
+      "id": "s10",
+      "start_f": 1520,
+      "end_f": 1660,
+      "frames": 140,
+      "start": 63.333333333333336,
+      "end": 69.16666666666667,
+      "narr_start": null,
+      "narr_dur": null,
+      "source": "kenburns",
+      "clip": "outputs/clips/kenburns/s10.mp4"
+    }
+  ],
+  "score": "ACE-Step 1.5",
+  "audio": {
+    "voice_lufs": -16.18,
+    "music_lufs": -22.97,
+    "mix_lufs": -14.18,
+    "final_loudnorm": {
+      "lufs": -14.18,
+      "true_peak_db": -1.7,
+      "mode": "dynamic",
+      "gain_db": 4.72
+    },
+    "aac": {
+      "bitrate": "256k",
+      "correction_db": 0.0,
+      "passes": [
+        {
+          "gain_db": 0.0,
+          "lufs": -14.19,
+          "true_peak_db": -1.4,
+          "lra": 8.7
+        }
+      ],
+      "gain_db": 0.0,
+      "lufs": -14.19,
+      "true_peak_db": -1.4,
+      "lra": 8.7
+    },
+    "stages": {
+      "voice": {
+        "lufs": -16.18,
+        "true_peak_db": -2.0,
+        "lra": 11.7
+      },
+      "music": {
+        "lufs": -23.0,
+        "true_peak_db": -8.93,
+        "lra": 9.6
+      },
+      "mix": {
+        "lufs": -18.9,
+        "true_peak_db": -1.86,
+        "lra": 11.7
+      },
+      "final_wav": {
+        "lufs": -14.18,
+        "true_peak_db": -1.68,
+        "lra": 8.7
+      }
+    },
+    "duck_depth_db": -9.75
+  },
+  "credits": {
+    "image_models": [
+      "@cf/black-forest-labs/flux-2-klein-4b"
+    ],
+    "voice_models": [
+      "gemini-3.8-flash-tts"
+    ],
+    "motion": {
+      "wan": 3,
+      "kenburns": 7
+    },
+    "score": "ACE-Step 1.5"
+  },
+  "outputs": {
+    "9x16": {
+      "file": "outputs/film_9x16.mp4",
+      "duration_s": 73.05,
+      "lufs": -14.19,
+      "true_peak_db": -1.4,
+      "duck_depth_db": -9.75,
+      "aac_correction_db": 0.0,
+      "reframe": {
+        "s01": "crop, slowed x1.16",
+        "s02": "crop, slowed x1.49",
+        "s03": "crop, slowed x1.50",
+        "s04": "crop",
+        "s05": "crop",
+        "s06": "crop",
+        "s07": "crop",
+        "s08": "crop",
+        "s09": "crop",
+        "s10": "crop"
+      },
+      "size": "1080x1920"
+    },
+    "16x9": {
+      "file": "outputs/film_16x9.mp4",
+      "duration_s": 73.05,
+      "lufs": -14.19,
+      "true_peak_db": -1.4,
+      "duck_depth_db": -9.75,
+      "aac_correction_db": 0.0,
+      "reframe": {
+        "s01": "crop, slowed x1.16",
+        "s02": "crop, slowed x1.49",
+        "s03": "crop, slowed x1.50",
+        "s04": "crop",
+        "s05": "crop",
+        "s06": "crop",
+        "s07": "crop",
+        "s08": "crop",
+        "s09": "crop",
+        "s10": "crop"
+      },
+      "size": "1920x1080"
+    }
+  },
+  "warnings": [
+    "s03: narration needs 7.87s; shot lengthened by 0.20s (shorten the line or raise its duration)"
+  ],
+  "subtitles": "outputs/subtitles_en.srt"
+}

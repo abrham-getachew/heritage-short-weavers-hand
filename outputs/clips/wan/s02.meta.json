@@ -1,0 +1,22 @@
+{
+  "inputs_hash": "ae57e0879f539427ce52c288e0d197e2e1a58e144a54a2f834b85eefbd97fb02",
+  "inputs": {
+    "backend": "wan",
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "keyframe_sha256": "e47a9f2f55a512e823f9124a49cc2f5961c4da5de2c4e48d87db14f1694b3fb2",
+    "prompt": "the hands pull the thread through the warp, slow push-in. Extreme close-up of an elderly woman's weathered hands passing white cotton thread through a traditional wooden Ethiopian pit loom.",
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, text, subtitles, watermark, static frame, flicker, oversaturated, low quality",
+    "max_area": 399360,
+    "num_frames": 121,
+    "steps": 30,
+    "guidance": 5.0,
+    "seed": 787609201
+  },
+  "output_sha256": "765a1114e918d679aea8d555323cfa5d7d2186baf8bb10a2f2732deab077f78a",
+  "created": "2026-11-26T10:47:06+00:00",
+  "run_id": "20261126T104705Z-3e7364",
+  "model_used": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "imported_from": "manual: Kaggle Tesla T4 x2",
+  "manual": true,
+  "seed_sent": 787609201
+}

@@ -1,0 +1,19 @@
+{
+  "inputs_hash": "68b879a982b2dd30788a5a34a69cb0f3400d4bf5fbb414a8d06f073f9cedb514",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Head-and-shoulders portrait photograph, front view, looking at the camera, plain warm-grey background, soft even light. Selam, an Ethiopian woman in her mid twenties, medium-brown skin, natural black hair tied back, small gold stud earrings, cream knit sweater, a thin woven bracelet with a red and gold tibeb pattern on her left wrist, thoughtful expression. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 768,
+    "height": 1024,
+    "seed": 7002,
+    "guidance": null
+  },
+  "output_sha256": "66b8c1997d7e9f7aaa8f1bc7e336f6d59f6c0666862956e81960c22e7043454e",
+  "created": "2026-11-25T17:25:02+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 768,
+  "height": 1024,
+  "seed_sent": 7002
+}

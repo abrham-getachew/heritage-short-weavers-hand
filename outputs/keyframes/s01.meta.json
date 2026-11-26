@@ -1,0 +1,20 @@
+{
+  "inputs_hash": "339b4a3737c575d236ad5580cbebc62fdc26c3d06754504d032a96774fe5de0f",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Wide dawn view of a small Ethiopian highland village, eucalyptus trees, thin mist over green hills, smoke rising from a round thatched tukul, first warm light on the hills. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 1536,
+    "height": 1536,
+    "seed": 590377965,
+    "guidance": null,
+    "references": []
+  },
+  "output_sha256": "120f4df3727fd830925b822e95b50a19b884771269eeb0c418c30b44003450d5",
+  "created": "2026-11-25T17:25:29+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 1536,
+  "height": 1536,
+  "seed_sent": 590377965
+}

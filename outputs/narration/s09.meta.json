@@ -1,0 +1,17 @@
+{
+  "inputs_hash": "5d5ff748e1564b138f91dbcdaeb44b52eae4d1d54cab45eec9a7b35a916a0121",
+  "inputs": {
+    "text": "ትላንትናችን ዛሬያችንን ያሳምረዋል።",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "style": "warm, nostalgic, slow-paced storytelling, like a granddaughter quietly remembering",
+    "fallback": "gtts",
+    "language_code": "am"
+  },
+  "output_sha256": "f8d3438c7d12482c5556ba690fd17bfbae978c8a1642694068b75723fc6b0156",
+  "created": "2026-11-25T17:29:14+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "gemini-3.8-flash-tts",
+  "fallback": false
+}

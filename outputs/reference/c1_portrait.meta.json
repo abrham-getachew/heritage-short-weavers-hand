@@ -1,0 +1,19 @@
+{
+  "inputs_hash": "a5c92a38d347cc4e8ffe4f39d3669681cbbc8d6de13d9b52afa06f8854f1e175",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Head-and-shoulders portrait photograph, front view, looking at the camera, plain warm-grey background, soft even light. Emebet, an Ethiopian woman in her late seventies, deep-brown skin with fine wrinkles, short grey hair under a white cotton netela shawl with a narrow red and gold tibeb border, calm kind eyes, slender weathered hands. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 768,
+    "height": 1024,
+    "seed": 7001,
+    "guidance": null
+  },
+  "output_sha256": "afc7e7781c6c93b18a2b7d86fd05f585ac74223a3a31b5e8ed4a99aecfa20228",
+  "created": "2026-11-25T17:24:30+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 768,
+  "height": 1024,
+  "seed_sent": 7001
+}

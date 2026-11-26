@@ -1,0 +1,22 @@
+{
+  "inputs_hash": "54d2246e8a74cd1ecc1b01291a4c43c4fe1e6ee61cd24e2948c9efdcb8016427",
+  "inputs": {
+    "backend": "wan",
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "keyframe_sha256": "120f4df3727fd830925b822e95b50a19b884771269eeb0c418c30b44003450d5",
+    "prompt": "slow drift to the right across the village, smoke rising gently, mist moving. Wide dawn view of a small Ethiopian highland village, eucalyptus trees, thin mist over green hills, smoke rising from a round thatched tukul, first warm light on the hills.",
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, text, subtitles, watermark, static frame, flicker, oversaturated, low quality",
+    "max_area": 399360,
+    "num_frames": 121,
+    "steps": 30,
+    "guidance": 5.0,
+    "seed": 330371105
+  },
+  "output_sha256": "6b5cf8fb3eff97c2be37c2287b667375d9e4f3a19fd509a766a5e5f2f2084af6",
+  "created": "2026-11-26T10:47:05+00:00",
+  "run_id": "20261126T104703Z-8fd81f",
+  "model_used": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "imported_from": "manual: Kaggle Tesla T4 x2",
+  "manual": true,
+  "seed_sent": 330371105
+}

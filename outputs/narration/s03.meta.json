@@ -1,0 +1,17 @@
+{
+  "inputs_hash": "2b88dfbdec206194c962fcbbee49c1e591ef105f8d71f65cc28d3a7a92635ddc",
+  "inputs": {
+    "text": "ሴት አያቴ እማማ እመቤት፣ በነዚህ ጣቶቿ ቤተሰብ አስተዳድራለች።",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "style": "warm, nostalgic, slow-paced storytelling, like a granddaughter quietly remembering",
+    "fallback": "gtts",
+    "language_code": "am"
+  },
+  "output_sha256": "4dc3f17c992d442f91df709267c903c92cf7312fbba5128e85920a19835b9462",
+  "created": "2026-11-25T17:27:43+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "gemini-3.8-flash-tts",
+  "fallback": false
+}

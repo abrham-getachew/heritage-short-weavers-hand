@@ -1,0 +1,17 @@
+{
+  "inputs_hash": "62a244efb4677997b53dad13449ef552e158a6c05d144b2890d0ed52cfbcaecf",
+  "inputs": {
+    "text": "ግን የሷ ጥበብ እና ትዕግስት፣ ሁሌም ከእኔ ጋር ነው።",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "style": "warm, nostalgic, slow-paced storytelling, like a granddaughter quietly remembering",
+    "fallback": "gtts",
+    "language_code": "am"
+  },
+  "output_sha256": "0b98f46ba04a606114376377a39d52d7af52dfc97f517853c1250e23409ced7b",
+  "created": "2026-11-25T17:28:01+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "gemini-3.8-flash-tts",
+  "fallback": false
+}

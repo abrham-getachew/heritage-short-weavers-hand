@@ -1,0 +1,14 @@
+{
+  "inputs_hash": "c6194714db3146fc9ae748b49d14a37df4a93dd9b029ae585b658b54cb9196fd",
+  "inputs": {
+    "kind": "procedural-placeholder",
+    "version": 1,
+    "bpm": 72,
+    "duration": 75.0,
+    "seed": 11
+  },
+  "output_sha256": "30ead992d30dacfd09b059deb83d931a4e45d71109f5fda6347293e8ed6b8def",
+  "created": "2026-11-25T17:29:34+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "procedural-placeholder"
+}

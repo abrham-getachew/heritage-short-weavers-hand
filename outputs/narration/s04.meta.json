@@ -1,0 +1,17 @@
+{
+  "inputs_hash": "35317dfa705b24bdb8005c040a9ada10e76a457b92b97822182575132ea3cd2a",
+  "inputs": {
+    "text": "እያንዳንዱ ጥለት፣ የእሷን ጥንካሬ እና ተስፋ የያዘ ነው።",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "style": "warm, nostalgic, slow-paced storytelling, like a granddaughter quietly remembering",
+    "fallback": "gtts",
+    "language_code": "am"
+  },
+  "output_sha256": "f24d001bdc7263c002e8aeb217878d49fd97aa59025f101e47552d51b19b2403",
+  "created": "2026-11-25T17:27:50+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "gemini-3.8-flash-tts",
+  "fallback": false
+}

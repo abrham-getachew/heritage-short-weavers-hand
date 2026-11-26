@@ -1,0 +1,22 @@
+{
+  "inputs_hash": "e31ba049cb9fb88133ed110f0257bc6dc988448b2a10d535efdb5f5f7dafd2d8",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Character reference sheet of one young Ethiopian woman shown three times side by side: front view, three-quarter view and profile. Neutral warm-grey studio background, even soft light. She is in her mid twenties, medium-brown skin, natural black hair tied back, small gold stud earrings, cream knit sweater, a thin woven bracelet with a red and gold tibeb pattern on her left wrist. It is the same person as in reference image 0, identical face. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 1536,
+    "height": 768,
+    "seed": 7003,
+    "guidance": null,
+    "references": [
+      "66b8c1997d7e9f7aaa8f1bc7e336f6d59f6c0666862956e81960c22e7043454e"
+    ]
+  },
+  "output_sha256": "e1dbb57441c1e879948e0a7ba8aa22cda26acae93eb50d8ec8f63dc4a9dc1685",
+  "created": "2026-11-25T17:25:13+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 1536,
+  "height": 768,
+  "seed_sent": 7003
+}

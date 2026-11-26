@@ -1,0 +1,20 @@
+{
+  "inputs_hash": "206b3a5b1d208420e42effd3510756e294414454ad691f8fecdbe39732da476b",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Close-up of a single red thread stretched across a wooden loom as the warm afternoon light fades to cool evening blue. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 1536,
+    "height": 1536,
+    "seed": 106965033,
+    "guidance": null,
+    "references": []
+  },
+  "output_sha256": "92fe1a2960d183036923f7f19cba6fcdf1075883b2be3dd524d6ee8ba1683ba8",
+  "created": "2026-11-25T17:26:22+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 1536,
+  "height": 1536,
+  "seed_sent": 106965033
+}

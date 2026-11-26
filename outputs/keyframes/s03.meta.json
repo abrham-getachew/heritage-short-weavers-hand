@@ -1,0 +1,25 @@
+{
+  "inputs_hash": "dd78a9b4cf3445fdfb66448b34d567213b27cd8d9a4dc5da32e9d9207f10f6d7",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Medium shot of Grandmother Emebet sitting at her wooden loom in a sunlit traditional room with mud walls, a shaft of window light, dust in the air. Grandmother Emebet is the person in reference image 0: Emebet, an Ethiopian woman in her late seventies, deep-brown skin with fine wrinkles, short grey hair under a white cotton netela shawl with a narrow red and gold tibeb border, calm kind eyes, slender weathered hands. Keep each person's face, age, skin tone, hair and clothing exactly as in their reference image. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 1536,
+    "height": 1536,
+    "seed": 686037813,
+    "guidance": null,
+    "references": [
+      {
+        "character": "c1",
+        "sha256": "afc7e7781c6c93b18a2b7d86fd05f585ac74223a3a31b5e8ed4a99aecfa20228"
+      }
+    ]
+  },
+  "output_sha256": "2d4605779d00e268629566461a8e2e95feef5b1cb2678ccbeac41411690773fc",
+  "created": "2026-11-25T17:25:46+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 1536,
+  "height": 1536,
+  "seed_sent": 686037813
+}

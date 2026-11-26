@@ -1,0 +1,25 @@
+{
+  "inputs_hash": "01e1b4b831af48a4342e3bcaba83e87c431dd6630af9941fb3c6c3bd633d963c",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Close-up of Selam's hands typing on a laptop keyboard, a thin woven bracelet with a red and gold tibeb pattern on her left wrist in sharp focus. Granddaughter Selam is the person in reference image 0: Selam, an Ethiopian woman in her mid twenties, medium-brown skin, natural black hair tied back, small gold stud earrings, cream knit sweater, a thin woven bracelet with a red and gold tibeb pattern on her left wrist, thoughtful expression. Keep each person's face, age, skin tone, hair and clothing exactly as in their reference image. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 1536,
+    "height": 1536,
+    "seed": 1890900299,
+    "guidance": null,
+    "references": [
+      {
+        "character": "c2",
+        "sha256": "66b8c1997d7e9f7aaa8f1bc7e336f6d59f6c0666862956e81960c22e7043454e"
+      }
+    ]
+  },
+  "output_sha256": "fa1f8e953029d9b38ab8e2f20ef967aaab2f813a33c9b71f2a90b3cc203b89c6",
+  "created": "2026-11-25T17:26:46+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 1536,
+  "height": 1536,
+  "seed_sent": 1890900299
+}

@@ -1,0 +1,29 @@
+{
+  "inputs_hash": "8bb50f5bd0ee66728785555ec2b82cafab1eec4d713e893dd7d7f6664eeee9a7",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Extreme close-up of two hands on the wooden beam of a traditional loom, no faces visible: a young woman's smooth hand with the cuff of a cream knit sweater and a thin woven red and gold tibeb bracelet rests on an elderly woman's deeply wrinkled hand at the edge of a white cotton netela with a red and gold border, both holding the same white thread. Grandmother Emebet is the person in reference image 0: Emebet, an Ethiopian woman in her late seventies, deep-brown skin with fine wrinkles, short grey hair under a white cotton netela shawl with a narrow red and gold tibeb border, calm kind eyes, slender weathered hands. Granddaughter Selam is the person in reference image 1: Selam, an Ethiopian woman in her mid twenties, medium-brown skin, natural black hair tied back, small gold stud earrings, cream knit sweater, a thin woven bracelet with a red and gold tibeb pattern on her left wrist, thoughtful expression. Keep each person's face, age, skin tone, hair and clothing exactly as in their reference image. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 1536,
+    "height": 1536,
+    "seed": 958384719,
+    "guidance": null,
+    "references": [
+      {
+        "character": "c1",
+        "sha256": "afc7e7781c6c93b18a2b7d86fd05f585ac74223a3a31b5e8ed4a99aecfa20228"
+      },
+      {
+        "character": "c2",
+        "sha256": "66b8c1997d7e9f7aaa8f1bc7e336f6d59f6c0666862956e81960c22e7043454e"
+      }
+    ]
+  },
+  "output_sha256": "5af3ddea1e22de1e2091d4eb1e61b8a034f22579e48df5f7591c3e08b2251b62",
+  "created": "2026-11-26T07:54:05+00:00",
+  "run_id": "20261126T075355Z-b0df8f",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 1536,
+  "height": 1536,
+  "seed_sent": 958384719
+}

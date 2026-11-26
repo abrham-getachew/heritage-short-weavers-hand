@@ -1,0 +1,20 @@
+{
+  "inputs_hash": "a7f8ece061b3005d235ea10977fe91580ffdb12624747c36df241999fe603051",
+  "inputs": {
+    "model": "flux-2-klein-4b",
+    "prompt": "Close-up of a colourful handwoven tibeb border in red, gold and green on white cotton cloth, threads catching the light. Cinematic documentary photograph, warm golden-hour light, soft natural film grain, natural skin texture, shallow depth of field, earthy palette of cream, ochre and deep red, quiet and intimate mood.",
+    "width": 1536,
+    "height": 1536,
+    "seed": 436180162,
+    "guidance": null,
+    "references": []
+  },
+  "output_sha256": "914858db44ce6124ca972bb92430f532b2184311d28d0ce52eafc198d852ad0c",
+  "created": "2026-11-25T17:26:09+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "@cf/black-forest-labs/flux-2-klein-4b",
+  "fallback": false,
+  "width": 1536,
+  "height": 1536,
+  "seed_sent": 436180162
+}

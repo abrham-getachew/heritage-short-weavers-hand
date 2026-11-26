@@ -1,0 +1,15 @@
+{
+  "inputs_hash": "286ffa0f82e8f5fac0551530af5bacd8778fa8945ecb5fedd1c2d41c4d2afe85",
+  "inputs": {
+    "backend": "kenburns",
+    "keyframe_sha256": "92fe1a2960d183036923f7f19cba6fcdf1075883b2be3dd524d6ee8ba1683ba8",
+    "frames": 156,
+    "direction": "in",
+    "zoom": 0.1,
+    "short_side": 1080
+  },
+  "output_sha256": "f4c0147cf296e98dedf58984a9d30cc5e35ee25a7338c59b3a552438331d6879",
+  "created": "2026-11-25T17:29:21+00:00",
+  "run_id": "20261125T172406Z-4451b2",
+  "model_used": "ffmpeg-zoompan"
+}
