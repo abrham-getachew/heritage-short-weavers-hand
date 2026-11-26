@@ -1,0 +1,19 @@
+# secrets
+.env
+# environments / IDE
+.venv/
+venv/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.pytest_cache/
+# temporary render files (outputs/ itself IS committed so a clean clone can rebuild offline)
+outputs/_work/
+outputs/kaggle_bundle.zip
+outputs/*_preview.mp4
+*.part
+*.part.mp4
+
+outputs_old/
+CLAUDE.local.md

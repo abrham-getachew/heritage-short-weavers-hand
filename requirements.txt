@@ -1,0 +1,8 @@
+requests>=2.31
+python-dotenv>=1.0
+jsonschema>=4.18
+Pillow>=10.1
+numpy>=1.24
+imageio-ffmpeg>=0.5
+gTTS>=2.5
+pytest>=8.0
